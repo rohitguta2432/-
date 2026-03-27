@@ -2,47 +2,179 @@
   "sources": [
     {
       "id": "ramayan-bal-kand-part-1",
-      "title": "Ramayan - Bal Kand Part 1",
+      "title": "Ramayan - Bal Kand Part 1 (Mukesh Ji)",
       "titleHi": "रामायण - बाल काण्ड भाग १",
       "category": "ramayan",
       "kand": "bal-kand",
       "part": 1,
-      "duration": "1:02:30",
-      "durationSeconds": 3750,
-      "sourceUrl": "https://archive.org/download/PLACEHOLDER_ramayan_bal_kand/bal_kand_part_01.mp3",
-      "imageKey": "ramayan-bal-kand"
+      "duration": "45:00",
+      "durationSeconds": 2700,
+      "sourceUrl": "https://archive.org/download/ShriRamcharitManasInHindiMp3ByShriMukeshJi/01%20Ramayan%20By%20Mukesh%20Baal%20Kaand%201.mp3",
+      "imageKey": "hero-ramayan"
     },
     {
       "id": "ramayan-bal-kand-part-2",
-      "title": "Ramayan - Bal Kand Part 2",
+      "title": "Ramayan - Bal Kand Part 2 (Mukesh Ji)",
       "titleHi": "रामायण - बाल काण्ड भाग २",
       "category": "ramayan",
       "kand": "bal-kand",
       "part": 2,
-      "duration": "58:45",
-      "durationSeconds": 3525,
-      "sourceUrl": "https://archive.org/download/PLACEHOLDER_ramayan_bal_kand/bal_kand_part_02.mp3",
-      "imageKey": "ramayan-bal-kand"
+      "duration": "45:00",
+      "durationSeconds": 2700,
+      "sourceUrl": "https://archive.org/download/ShriRamcharitManasInHindiMp3ByShriMukeshJi/02%20Ramayan%20By%20Mukesh%20Baal%20Kaand%202.mp3",
+      "imageKey": "hero-ramayan"
+    },
+    {
+      "id": "ramayan-bal-kand-part-3",
+      "title": "Ramayan - Bal Kand Part 3 (Mukesh Ji)",
+      "titleHi": "रामायण - बाल काण्ड भाग ३",
+      "category": "ramayan",
+      "kand": "bal-kand",
+      "part": 3,
+      "duration": "45:00",
+      "durationSeconds": 2700,
+      "sourceUrl": "https://archive.org/download/ShriRamcharitManasInHindiMp3ByShriMukeshJi/03%20Ramayan%20By%20Mukesh%20Baal%20Kaand%203.mp3",
+      "imageKey": "hero-ramayan"
+    },
+    {
+      "id": "ramayan-bal-kand-part-4",
+      "title": "Ramayan - Bal Kand Part 4 (Mukesh Ji)",
+      "titleHi": "रामायण - बाल काण्ड भाग ४",
+      "category": "ramayan",
+      "kand": "bal-kand",
+      "part": 4,
+      "duration": "45:00",
+      "durationSeconds": 2700,
+      "sourceUrl": "https://archive.org/download/ShriRamcharitManasInHindiMp3ByShriMukeshJi/04%20Ramayan%20By%20Mukesh%20Baal%20Kaand%204.mp3",
+      "imageKey": "hero-ramayan"
+    },
+    {
+      "id": "ramayan-ayodhya-kand-part-1",
+      "title": "Ramayan - Ayodhya Kand Part 1 (Mukesh Ji)",
+      "titleHi": "रामायण - अयोध्या काण्ड भाग १",
+      "category": "ramayan",
+      "kand": "ayodhya-kand",
+      "part": 1,
+      "duration": "45:00",
+      "durationSeconds": 2700,
+      "sourceUrl": "https://archive.org/download/ShriRamcharitManasInHindiMp3ByShriMukeshJi/05%20Ramayan%20By%20Mukesh%20Ayodhya%20Kaand%201.mp3",
+      "imageKey": "hero-ramayan"
+    },
+    {
+      "id": "ramayan-ayodhya-kand-part-2",
+      "title": "Ramayan - Ayodhya Kand Part 2 (Mukesh Ji)",
+      "titleHi": "रामायण - अयोध्या काण्ड भाग २",
+      "category": "ramayan",
+      "kand": "ayodhya-kand",
+      "part": 2,
+      "duration": "45:00",
+      "durationSeconds": 2700,
+      "sourceUrl": "https://archive.org/download/ShriRamcharitManasInHindiMp3ByShriMukeshJi/06%20Ramayan%20By%20Mukesh%20Ayodhya%20Kaand%202.mp3",
+      "imageKey": "hero-ramayan"
+    },
+    {
+      "id": "ramayan-sundar-kand-part-1",
+      "title": "Ramayan - Sundar Kand Part 1 (Mukesh Ji)",
+      "titleHi": "रामायण - सुंदर काण्ड भाग १",
+      "category": "ramayan",
+      "kand": "sundar-kand",
+      "part": 1,
+      "duration": "45:00",
+      "durationSeconds": 2700,
+      "sourceUrl": "https://archive.org/download/ShriRamcharitManasInHindiMp3ByShriMukeshJi/11%20Ramayan%20By%20Mukesh%20Sunder%20Kaand%201.mp3",
+      "imageKey": "hero-ramayan"
+    },
+    {
+      "id": "ramayan-sundar-kand-part-2",
+      "title": "Ramayan - Sundar Kand Part 2 (Mukesh Ji)",
+      "titleHi": "रामायण - सुंदर काण्ड भाग २",
+      "category": "ramayan",
+      "kand": "sundar-kand",
+      "part": 2,
+      "duration": "45:00",
+      "durationSeconds": 2700,
+      "sourceUrl": "https://archive.org/download/ShriRamcharitManasInHindiMp3ByShriMukeshJi/12%20Ramayan%20By%20Mukesh%20Sunder%20Kaand%202.mp3",
+      "imageKey": "hero-ramayan"
     },
     {
       "id": "hanuman-chalisa-audio",
-      "title": "Hanuman Chalisa",
-      "titleHi": "हनुमान चालीसा",
+      "title": "Shree Hanuman Chalisa",
+      "titleHi": "श्री हनुमान चालीसा",
       "category": "chalisa",
-      "duration": "8:15",
-      "durationSeconds": 495,
-      "sourceUrl": "https://archive.org/download/PLACEHOLDER_hanuman_chalisa/hanuman_chalisa.mp3",
-      "imageKey": "hanuman-chalisa"
+      "duration": "9:00",
+      "durationSeconds": 540,
+      "sourceUrl": "https://archive.org/download/HindiBhajanmp3-HanumanChalisaAartiyaan/1-ShreeHanumanChalisashreeHanumanChalisaSinger-Har.mp3",
+      "imageKey": "hero-chalisa"
+    },
+    {
+      "id": "jai-ganesh-deva-aarti",
+      "title": "Jai Ganesh Deva Aarti",
+      "titleHi": "जय गणेश देवा आरती",
+      "category": "aarti",
+      "duration": "4:30",
+      "durationSeconds": 270,
+      "sourceUrl": "https://archive.org/download/HindiBhajanmp3-HanumanChalisaAartiyaan/7-jaiGaneshDevaaarti-Vol-3.mp3",
+      "imageKey": "hero-aarti"
     },
     {
       "id": "om-jai-jagdish-audio",
       "title": "Om Jai Jagdish Hare",
       "titleHi": "ॐ जय जगदीश हरे",
       "category": "aarti",
-      "duration": "5:00",
-      "durationSeconds": 300,
-      "sourceUrl": "https://archive.org/download/PLACEHOLDER_om_jai_jagdish/om_jai_jagdish_hare.mp3",
-      "imageKey": "om-jai-jagdish"
+      "duration": "5:30",
+      "durationSeconds": 330,
+      "sourceUrl": "https://archive.org/download/HindiBhajanmp3-HanumanChalisaAartiyaan/11-omJaiJagdishHareaarti-Vol-3.mp3",
+      "imageKey": "hero-aarti"
+    },
+    {
+      "id": "jai-shiv-omkara-aarti",
+      "title": "Jai Shiv Omkara Aarti",
+      "titleHi": "जय शिव ओंकारा आरती",
+      "category": "aarti",
+      "duration": "5:30",
+      "durationSeconds": 330,
+      "sourceUrl": "https://archive.org/download/HindiBhajanmp3-HanumanChalisaAartiyaan/8-jaiShivOmkaraaarti-Vol-3.mp3",
+      "imageKey": "hero-aarti"
+    },
+    {
+      "id": "jai-ambe-gauri-aarti",
+      "title": "Jai Ambe Gauri Aarti",
+      "titleHi": "जय अम्बे गौरी आरती",
+      "category": "aarti",
+      "duration": "7:30",
+      "durationSeconds": 450,
+      "sourceUrl": "https://archive.org/download/HindiBhajanmp3-HanumanChalisaAartiyaan/9-jaiAmbeGauriaarti-Vol-3.mp3",
+      "imageKey": "hero-aarti"
+    },
+    {
+      "id": "jai-santoshi-mata-aarti",
+      "title": "Jai Santoshi Mata Aarti",
+      "titleHi": "जय संतोषी माता आरती",
+      "category": "aarti",
+      "duration": "7:30",
+      "durationSeconds": 450,
+      "sourceUrl": "https://archive.org/download/HindiBhajanmp3-HanumanChalisaAartiyaan/10-jaiSantoshiMataaarti-Vol-3.mp3",
+      "imageKey": "hero-aarti"
+    },
+    {
+      "id": "hanuman-aarti",
+      "title": "Aarti Keeje Hanuman Lala Ki",
+      "titleHi": "आरती कीजे हनुमान लाला की",
+      "category": "aarti",
+      "duration": "4:30",
+      "durationSeconds": 270,
+      "sourceUrl": "https://archive.org/download/HindiBhajanmp3-HanumanChalisaAartiyaan/6-aartiKeejeHanumanLalaKiaarti-Vol-3.mp3",
+      "imageKey": "hero-chalisa"
+    },
+    {
+      "id": "om-jai-laxmi-mata-aarti",
+      "title": "Om Jai Laxmi Mata Aarti",
+      "titleHi": "ॐ जय लक्ष्मी माता आरती",
+      "category": "aarti",
+      "duration": "5:30",
+      "durationSeconds": 330,
+      "sourceUrl": "https://archive.org/download/HindiBhajanmp3-HanumanChalisaAartiyaan/12-omJaiLaxmiMataaarti-Vol-3.mp3",
+      "imageKey": "hero-aarti"
     }
   ]
 }

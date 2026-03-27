@@ -2,65 +2,353 @@
   "id": "hanuman-chalisa",
   "title": "Hanuman Chalisa",
   "titleHi": "हनुमान चालीसा",
-  "author": "Tulsidas",
+  "author": "Goswami Tulsidas",
   "category": "chalisa",
-  "type": "text",
+  "type": "verse",
   "verses": [
     {
-      "id": "doha-1",
+      "id": "hc-doha-1",
+      "number": 0,
+      "section": "doha",
+      "sanskrit": "श्रीगुरु चरन सरोज रज निज मनु मुकुरु सुधारि।\nबरनउँ रघुबर बिमल जसु जो दायकु फल चारि॥",
+      "english": "Having cleansed the mirror of my mind with the dust of my Guru's lotus feet, I narrate the pure glory of Lord Rama, the bestower of the four fruits of life.",
+      "transliteration": "Shri guru charan saroj raj nij manu mukuru sudhari.\nBaranaun raghubara bimala jasu jo daayaku phala chari."
+    },
+    {
+      "id": "hc-doha-2",
+      "number": 0,
+      "section": "doha",
+      "sanskrit": "बुद्धिहीन तनु जानिके सुमिरौं पवन कुमार।\nबल बुधि बिद्या देहु मोहिं हरहु कलेस बिकार॥",
+      "english": "Knowing myself to be ignorant, I remember you, O Son of the Wind! Grant me strength, wisdom, and knowledge, and remove all my sorrows and impurities.",
+      "transliteration": "Buddhihina tanu jaanike sumiraun pavana kumaar.\nBala budhi bidyaa dehu mohin harahu kalesa bikaara."
+    },
+    {
+      "id": "hc-chaupai-1",
       "number": 1,
-      "section": "doha",
-      "sanskrit": "श्रीगुरु चरन सरोज रज निज मनु मुकुरु सुधारि ।\nबरनउँ रघुबर बिमल जसु जो दायकु फल चारि ॥",
-      "english": "Having cleansed the mirror of my mind with the dust of my Guru's lotus feet, I sing the pure glory of Lord Rama, which bestows the four fruits of life.",
-      "transliteration": "Shri guru charan saroj raj nij manu mukuru sudhari ।\nBaranaun raghubara bimala jasu jo daayaku phala chari ॥"
+      "section": "chaupai",
+      "sanskrit": "जय हनुमान ज्ञान गुन सागर। जय कपीस तिहुँ लोक उजागर॥",
+      "english": "Victory to Hanuman, the ocean of wisdom and virtue. Victory to the Lord of monkeys, who illuminates all three worlds.",
+      "transliteration": "Jaya Hanumaan gyaana guna saagara. Jaya Kapeesa tihuun loka ujaagara."
     },
     {
-      "id": "doha-2",
+      "id": "hc-chaupai-2",
       "number": 2,
-      "section": "doha",
-      "sanskrit": "बुद्धिहीन तनु जानिके सुमिरौं पवन कुमार ।\nबल बुधि बिद्या देहु मोहिं हरहु कलेस बिकार ॥",
-      "english": "Knowing myself to be ignorant, I meditate on you, O Son of the Wind! Grant me strength, wisdom, and knowledge, and remove all my miseries and flaws.",
-      "transliteration": "Buddhihina tanu jaanike sumiraun pavana kumara ।\nBala budhi bidyaa dehu mohin harahu kalesa bikaara ॥"
+      "section": "chaupai",
+      "sanskrit": "राम दूत अतुलित बल धामा। अंजनि पुत्र पवनसुत नामा॥",
+      "english": "You are the messenger of Rama, the abode of incomparable strength. You are known as the son of Anjani and the son of the Wind God.",
+      "transliteration": "Raama doota atulita bala dhaamaa. Anjani putra Pavanasuta naamaa."
     },
     {
-      "id": "chaupai-1",
+      "id": "hc-chaupai-3",
       "number": 3,
       "section": "chaupai",
-      "sanskrit": "जय हनुमान ज्ञान गुन सागर ।\nजय कपीस तिहुँ लोक उजागर ॥",
-      "english": "Victory to Hanuman, the ocean of wisdom and virtue. Victory to the Lord of monkeys, who illuminates all three worlds.",
-      "transliteration": "Jaya hanumaan gyaana guna saagara ।\nJaya kapeesa tihuun loka ujaagara ॥"
+      "sanskrit": "महाबीर बिक्रम बजरंगी। कुमति निवार सुमति के संगी॥",
+      "english": "O mighty hero, brave and with limbs as strong as a thunderbolt! You are the remover of evil thoughts and the companion of the wise.",
+      "transliteration": "Mahaaveera bikrama bajarangee. Kumati nivaara sumati ke sangee."
     },
     {
-      "id": "chaupai-2",
+      "id": "hc-chaupai-4",
       "number": 4,
       "section": "chaupai",
-      "sanskrit": "राम दूत अतुलित बल धामा ।\nअंजनि पुत्र पवनसुत नामा ॥",
-      "english": "You are the messenger of Rama and the abode of incomparable strength. You are known as the son of Anjani and the son of the Wind God.",
-      "transliteration": "Raama doota atulita bala dhaamaa ।\nAnjani putra pavanasuta naamaa ॥"
+      "sanskrit": "कंचन बरन बिराज सुबेसा। कानन कुण्डल कुंचित केसा॥",
+      "english": "Your complexion is golden and your attire is beautiful. You wear earrings in your ears and your hair is curly.",
+      "transliteration": "Kanchana barana biraaja subesaa. Kaanana kundala kunchita kesaa."
     },
     {
-      "id": "chaupai-3",
+      "id": "hc-chaupai-5",
       "number": 5,
       "section": "chaupai",
-      "sanskrit": "महाबीर बिक्रम बजरंगी ।\nकुमति निवार सुमति के संगी ॥",
-      "english": "O mighty hero, brave and with limbs as strong as a thunderbolt! You are the remover of evil thoughts and a companion of good sense.",
-      "transliteration": "Mahaaveera bikrama bajarangee ।\nKumati nivaara sumati ke sangee ॥"
+      "sanskrit": "हाथ बज्र और ध्वजा बिराजे। काँधे मूँज जनेऊ साजे॥",
+      "english": "In your hands shine the thunderbolt and the flag. On your shoulder is adorned the sacred thread made of munja grass.",
+      "transliteration": "Haatha bajra aura dhvajaa biraaje. Kaandhe moonja janeu saaje."
     },
     {
-      "id": "chaupai-4",
+      "id": "hc-chaupai-6",
       "number": 6,
       "section": "chaupai",
-      "sanskrit": "कंचन बरन बिराज सुबेसा ।\nकानन कुण्डल कुंचित केसा ॥",
-      "english": "Your complexion is golden and your attire is beautiful. You wear earrings in your ears and your hair is curly.",
-      "transliteration": "Kanchana barana biraaja subesaa ।\nKaanana kundala kunchita kesaa ॥"
+      "sanskrit": "शंकर सुवन केसरी नंदन। तेज प्रताप महा जग बंदन॥",
+      "english": "You are the son of Shiva and the delight of Kesari. Your radiance and glory are revered throughout the world.",
+      "transliteration": "Shankara suvana Kesaree nandana. Teja prataapa mahaa jaga bandana."
     },
     {
-      "id": "chaupai-5",
+      "id": "hc-chaupai-7",
       "number": 7,
       "section": "chaupai",
-      "sanskrit": "हाथ बज्र और ध्वजा बिराजे ।\nकाँधे मूँज जनेऊ साजे ॥",
-      "english": "In your hands shine the thunderbolt and the flag. On your shoulder is adorned the sacred thread made of munja grass.",
-      "transliteration": "Haatha bajra aura dhvajaa biraaje ।\nKaandhe moonja janeu saaje ॥"
+      "sanskrit": "विद्यावान गुणी अति चातुर। राम काज करिबे को आतुर॥",
+      "english": "You are learned, virtuous, and extremely clever. You are ever eager to carry out the tasks of Lord Rama.",
+      "transliteration": "Vidyaavaan gunee ati chaatura. Raama kaaja karibe ko aatura."
+    },
+    {
+      "id": "hc-chaupai-8",
+      "number": 8,
+      "section": "chaupai",
+      "sanskrit": "प्रभु चरित्र सुनिबे को रसिया। राम लखन सीता मन बसिया॥",
+      "english": "You delight in listening to the stories of your Lord. Ram, Lakshman, and Sita always dwell in your heart.",
+      "transliteration": "Prabhu charitra sunibe ko rasiyaa. Raama Lakhana Seetaa mana basiyaa."
+    },
+    {
+      "id": "hc-chaupai-9",
+      "number": 9,
+      "section": "chaupai",
+      "sanskrit": "सूक्ष्म रूप धरि सियहिं दिखावा। बिकट रूप धरि लंक जरावा॥",
+      "english": "Assuming a tiny form you revealed yourself to Sita, and taking a fearsome form you set Lanka ablaze.",
+      "transliteration": "Sookshma roopa dhari siyahin dikhaavaa. Bikata roopa dhari Lanka jaraavaa."
+    },
+    {
+      "id": "hc-chaupai-10",
+      "number": 10,
+      "section": "chaupai",
+      "sanskrit": "भीम रूप धरि असुर संहारे। रामचन्द्र के काज सँवारे॥",
+      "english": "Assuming a colossal form you slaughtered the demons and accomplished all the tasks of Lord Ramachandra.",
+      "transliteration": "Bheema roopa dhari asura sanhaare. Raamachandra ke kaaja sanvaare."
+    },
+    {
+      "id": "hc-chaupai-11",
+      "number": 11,
+      "section": "chaupai",
+      "sanskrit": "लाय सजीवन लखन जियाये। श्रीरघुबीर हरषि उर लाये॥",
+      "english": "You brought the Sanjeevani herb and restored Lakshman to life. Lord Raghubir joyfully embraced you.",
+      "transliteration": "Laaya sajeevana Lakhana jiyaaye. Shri Raghubeer harashi ura laaye."
+    },
+    {
+      "id": "hc-chaupai-12",
+      "number": 12,
+      "section": "chaupai",
+      "sanskrit": "रघुपति कीन्ही बहुत बड़ाई। तुम मम प्रिय भरतहि सम भाई॥",
+      "english": "Lord Raghupati praised you greatly, saying: 'You are as dear to me as my own brother Bharata.'",
+      "transliteration": "Raghupati keenhi bahuta badaai. Tuma mama priya Bharatahi sama bhaai."
+    },
+    {
+      "id": "hc-chaupai-13",
+      "number": 13,
+      "section": "chaupai",
+      "sanskrit": "सहस बदन तुम्हरो जस गावैं। अस कहि श्रीपति कण्ठ लगावैं॥",
+      "english": "Thousands of mouths sing your glory. Saying this, Lord Rama clasped you to his chest.",
+      "transliteration": "Sahasa badana tumharo jasa gaavain. Asa kahi Shreepati kantha lagaavain."
+    },
+    {
+      "id": "hc-chaupai-14",
+      "number": 14,
+      "section": "chaupai",
+      "sanskrit": "सनकादिक ब्रह्मादि मुनीसा। नारद सारद सहित अहीसा॥",
+      "english": "The sages like Sanaka, Brahma and other saints, Narada, Sharada, and the king of serpents—",
+      "transliteration": "Sanakaadika Brahmaadi muneesaa. Naarada Saarada sahita aheesaa."
+    },
+    {
+      "id": "hc-chaupai-15",
+      "number": 15,
+      "section": "chaupai",
+      "sanskrit": "जम कुबेर दिगपाल जहाँ ते। कबि कोबिद कहि सके कहाँ ते॥",
+      "english": "Yama, Kubera, the guardians of the directions—even poets and scholars cannot fully describe your glory.",
+      "transliteration": "Jama Kubera digapaala jahaan te. Kabi kobida kahi sake kahaan te."
+    },
+    {
+      "id": "hc-chaupai-16",
+      "number": 16,
+      "section": "chaupai",
+      "sanskrit": "तुम उपकार सुग्रीवहिं कीन्हा। राम मिलाय राज पद दीन्हा॥",
+      "english": "You did a great service to Sugriva — you united him with Rama and restored his kingdom.",
+      "transliteration": "Tuma upakaara Sugreevahi keenhaa. Raama milaaya raaja pada deenhaa."
+    },
+    {
+      "id": "hc-chaupai-17",
+      "number": 17,
+      "section": "chaupai",
+      "sanskrit": "तुम्हरो मन्त्र बिभीषन माना। लंकेश्वर भए सब जग जाना॥",
+      "english": "Vibhishana heeded your counsel and became Lord of Lanka — this is known throughout the world.",
+      "transliteration": "Tumharo mantra Bibheeshana maanaa. Lankeshvara bhae saba jaga jaanaa."
+    },
+    {
+      "id": "hc-chaupai-18",
+      "number": 18,
+      "section": "chaupai",
+      "sanskrit": "जुग सहस्र जोजन पर भानू। लील्यो ताहि मधुर फल जानू॥",
+      "english": "The sun is thousands of yojanas away, yet you swallowed it thinking it to be a sweet fruit.",
+      "transliteration": "Juga sahasra jojana para bhaanoo. Leelyo taahi madhura phala jaanoo."
+    },
+    {
+      "id": "hc-chaupai-19",
+      "number": 19,
+      "section": "chaupai",
+      "sanskrit": "प्रभु मुद्रिका मेलि मुख माहीं। जलधि लाँघि गये अचरज नाहीं॥",
+      "english": "Holding the Lord's ring in your mouth, you leapt across the ocean — this is no wonder for one of your greatness.",
+      "transliteration": "Prabhu mudrikaa meli mukha maaheen. Jaladhi laanghi gaye acharaja naaheen."
+    },
+    {
+      "id": "hc-chaupai-20",
+      "number": 20,
+      "section": "chaupai",
+      "sanskrit": "दुर्गम काज जगत के जेते। सुगम अनुग्रह तुम्हरे तेते॥",
+      "english": "All the difficult tasks of this world become easy with your grace.",
+      "transliteration": "Durgama kaaja jagata ke jete. Sugama anugraha tumhare tete."
+    },
+    {
+      "id": "hc-chaupai-21",
+      "number": 21,
+      "section": "chaupai",
+      "sanskrit": "राम दुआरे तुम रखवारे। होत न आज्ञा बिनु पैसारे॥",
+      "english": "You are the guardian at the door of Rama's abode. None may enter without your leave.",
+      "transliteration": "Raama duaare tuma rakhavaare. Hota na aagyaa binu paisaare."
+    },
+    {
+      "id": "hc-chaupai-22",
+      "number": 22,
+      "section": "chaupai",
+      "sanskrit": "सब सुख लहै तुम्हारी सरना। तुम रक्षक काहू को डर ना॥",
+      "english": "All joy is attained by taking refuge in you. When you are the protector, one need fear nothing.",
+      "transliteration": "Saba sukha lahai tumhaari saranaa. Tuma rakshaka kaahoo ko dara naa."
+    },
+    {
+      "id": "hc-chaupai-23",
+      "number": 23,
+      "section": "chaupai",
+      "sanskrit": "आपन तेज सम्हारो आपै। तीनों लोक हाँक तें काँपै॥",
+      "english": "You alone can contain your own splendour. At your roar, all three worlds tremble.",
+      "transliteration": "Aapana teja samhaaro aapai. Teenon loka haanka ten kaampai."
+    },
+    {
+      "id": "hc-chaupai-24",
+      "number": 24,
+      "section": "chaupai",
+      "sanskrit": "भूत पिसाच निकट नहिं आवै। महाबीर जब नाम सुनावै॥",
+      "english": "Ghosts and evil spirits dare not come near when the name of Mahavira Hanuman is uttered.",
+      "transliteration": "Bhoota pisaacha nikata nahin aavai. Mahaaveera jaba naama sunaavai."
+    },
+    {
+      "id": "hc-chaupai-25",
+      "number": 25,
+      "section": "chaupai",
+      "sanskrit": "नासै रोग हरै सब पीरा। जपत निरंतर हनुमत बीरा॥",
+      "english": "Diseases are destroyed and all pain is removed by continuously chanting the name of the valiant Hanuman.",
+      "transliteration": "Naasai roga harai saba peeraa. Japata nirantara Hanumata beeraa."
+    },
+    {
+      "id": "hc-chaupai-26",
+      "number": 26,
+      "section": "chaupai",
+      "sanskrit": "संकट तें हनुमान छुड़ावै। मन क्रम बचन ध्यान जो लावै॥",
+      "english": "Hanuman frees from all troubles those who remember him in thought, deed, and word.",
+      "transliteration": "Sankata ten Hanumaan chudaavai. Mana krama bachana dhyaana jo laavai."
+    },
+    {
+      "id": "hc-chaupai-27",
+      "number": 27,
+      "section": "chaupai",
+      "sanskrit": "सब पर राम तपस्वी राजा। तिन के काज सकल तुम साजा॥",
+      "english": "Rama, the ascetic king, reigns supreme over all. You accomplish all his tasks completely.",
+      "transliteration": "Saba para Raama tapasvi raajaa. Tina ke kaaja sakala tuma saajaa."
+    },
+    {
+      "id": "hc-chaupai-28",
+      "number": 28,
+      "section": "chaupai",
+      "sanskrit": "और मनोरथ जो कोई लावै। सोई अमित जीवन फल पावै॥",
+      "english": "Whoever brings any wish to you receives the boundless fruit of life in abundance.",
+      "transliteration": "Aura manoratha jo koee laavai. Soee amita jeevana phala paavai."
+    },
+    {
+      "id": "hc-chaupai-29",
+      "number": 29,
+      "section": "chaupai",
+      "sanskrit": "चारों जुग परताप तुम्हारा। है परसिद्ध जगत उजियारा॥",
+      "english": "Your glory prevails through all four ages. Your fame illuminates the entire world.",
+      "transliteration": "Chaaron juga parataapa tumhaaraa. Hai parasiddha jagata ujiyaaraa."
+    },
+    {
+      "id": "hc-chaupai-30",
+      "number": 30,
+      "section": "chaupai",
+      "sanskrit": "साधु सन्त के तुम रखवारे। असुर निकन्दन राम दुलारे॥",
+      "english": "You are the protector of saints and sages, the destroyer of demons, and the beloved of Lord Rama.",
+      "transliteration": "Saadhu santa ke tuma rakhavaare. Asura nikandana Raama dulaare."
+    },
+    {
+      "id": "hc-chaupai-31",
+      "number": 31,
+      "section": "chaupai",
+      "sanskrit": "अष्ट सिद्धि नौ निधि के दाता। अस बर दीन जानकी माता॥",
+      "english": "You are the bestower of the eight siddhis and nine treasures — such a boon was granted to you by Mother Janaki.",
+      "transliteration": "Ashta siddhi nau nidhi ke daataa. Asa bara deena Jaanakee maataa."
+    },
+    {
+      "id": "hc-chaupai-32",
+      "number": 32,
+      "section": "chaupai",
+      "sanskrit": "राम रसायन तुम्हरे पासा। सदा रहो रघुपति के दासा॥",
+      "english": "You hold the essence of devotion to Rama. May you ever remain the servant of Lord Raghupati.",
+      "transliteration": "Raama rasaayana tumhare paasaa. Sadaa raho Raghupati ke daasaa."
+    },
+    {
+      "id": "hc-chaupai-33",
+      "number": 33,
+      "section": "chaupai",
+      "sanskrit": "तुम्हरे भजन राम को पावै। जनम जनम के दुख बिसरावै॥",
+      "english": "Through devotion to you one attains Rama and forgets the sorrows of countless births.",
+      "transliteration": "Tumhare bhajana Raama ko paavai. Janama janama ke dukha bisaraavai."
+    },
+    {
+      "id": "hc-chaupai-34",
+      "number": 34,
+      "section": "chaupai",
+      "sanskrit": "अन्त काल रघुबर पुर जाई। जहाँ जन्म हरि भक्त कहाई॥",
+      "english": "At the end of life one goes to Raghubir's abode, and wherever one is reborn one is called a devotee of Hari.",
+      "transliteration": "Anta kaala Raghubara pura jaai. Jahaan janma Hari bhakta kahaai."
+    },
+    {
+      "id": "hc-chaupai-35",
+      "number": 35,
+      "section": "chaupai",
+      "sanskrit": "और देवता चित्त न धरई। हनुमत सेई सर्ब सुख करई॥",
+      "english": "One need not keep any other deity in mind. Serving Hanuman alone bestows all happiness.",
+      "transliteration": "Aura devataa chitta na dharaee. Hanumata seee sarba sukha karaee."
+    },
+    {
+      "id": "hc-chaupai-36",
+      "number": 36,
+      "section": "chaupai",
+      "sanskrit": "संकट कटै मिटै सब पीरा। जो सुमिरै हनुमत बलबीरा॥",
+      "english": "All troubles are cut away and all pain is removed for one who remembers the mighty hero Hanuman.",
+      "transliteration": "Sankata katai mitai saba peeraa. Jo sumira Hanumata balabeera."
+    },
+    {
+      "id": "hc-chaupai-37",
+      "number": 37,
+      "section": "chaupai",
+      "sanskrit": "जय जय जय हनुमान गोसाईं। कृपा करहु गुरुदेव की नाईं॥",
+      "english": "Victory, victory, victory to you, O Lord Hanuman! Bestow your grace upon me as a Guru would upon a disciple.",
+      "transliteration": "Jaya jaya jaya Hanumaan Gosaain. Kripa karahu Gurudeva kee naain."
+    },
+    {
+      "id": "hc-chaupai-38",
+      "number": 38,
+      "section": "chaupai",
+      "sanskrit": "जो सत बार पाठ कर कोई। छूटहि बंदि महा सुख होई॥",
+      "english": "Whoever recites this Chalisa a hundred times is freed from bondage and attains great happiness.",
+      "transliteration": "Jo sata baara paatha kara koee. Chootahi bandi mahaa sukha hoee."
+    },
+    {
+      "id": "hc-chaupai-39",
+      "number": 39,
+      "section": "chaupai",
+      "sanskrit": "जो यह पढ़ै हनुमान चालीसा। होय सिद्धि साखी गौरीसा॥",
+      "english": "Whoever reads this Hanuman Chalisa attains perfection — Lord Shiva himself is witness to this.",
+      "transliteration": "Jo yaha padhai Hanumaan Chaaleesaa. Hoya siddhi saakhee Gaureesaa."
+    },
+    {
+      "id": "hc-chaupai-40",
+      "number": 40,
+      "section": "chaupai",
+      "sanskrit": "तुलसीदास सदा हरि चेरा। कीजै नाथ हृदय महँ डेरा॥",
+      "english": "Tulsidas is ever the servant of Lord Hari. O Lord, please make your abode in my heart.",
+      "transliteration": "Tulaseedaasa sadaa Hari cheraa. Keejai Naatha hridaya mahan deraa."
+    },
+    {
+      "id": "hc-doha-final",
+      "number": 41,
+      "section": "doha",
+      "sanskrit": "पवनतनय संकट हरन मंगल मूरति रूप।\nराम लखन सीता सहित हृदय बसहु सुर भूप॥",
+      "english": "O Son of the Wind, remover of afflictions, embodiment of auspiciousness — please dwell in my heart together with Rama, Lakshman, and Sita, O king of the gods.",
+      "transliteration": "Pavanatanaya sankata harana mangala moorati roopa.\nRaama Lakhana Seetaa sahita hridaya basahu sura bhoopa."
     }
   ]
 }
