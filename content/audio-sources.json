@@ -1,0 +1,48 @@
+{
+  "sources": [
+    {
+      "id": "ramayan-bal-kand-part-1",
+      "title": "Ramayan - Bal Kand Part 1",
+      "titleHi": "रामायण - बाल काण्ड भाग १",
+      "category": "ramayan",
+      "kand": "bal-kand",
+      "part": 1,
+      "duration": "1:02:30",
+      "durationSeconds": 3750,
+      "sourceUrl": "https://archive.org/download/PLACEHOLDER_ramayan_bal_kand/bal_kand_part_01.mp3",
+      "imageKey": "ramayan-bal-kand"
+    },
+    {
+      "id": "ramayan-bal-kand-part-2",
+      "title": "Ramayan - Bal Kand Part 2",
+      "titleHi": "रामायण - बाल काण्ड भाग २",
+      "category": "ramayan",
+      "kand": "bal-kand",
+      "part": 2,
+      "duration": "58:45",
+      "durationSeconds": 3525,
+      "sourceUrl": "https://archive.org/download/PLACEHOLDER_ramayan_bal_kand/bal_kand_part_02.mp3",
+      "imageKey": "ramayan-bal-kand"
+    },
+    {
+      "id": "hanuman-chalisa-audio",
+      "title": "Hanuman Chalisa",
+      "titleHi": "हनुमान चालीसा",
+      "category": "chalisa",
+      "duration": "8:15",
+      "durationSeconds": 495,
+      "sourceUrl": "https://archive.org/download/PLACEHOLDER_hanuman_chalisa/hanuman_chalisa.mp3",
+      "imageKey": "hanuman-chalisa"
+    },
+    {
+      "id": "om-jai-jagdish-audio",
+      "title": "Om Jai Jagdish Hare",
+      "titleHi": "ॐ जय जगदीश हरे",
+      "category": "aarti",
+      "duration": "5:00",
+      "durationSeconds": 300,
+      "sourceUrl": "https://archive.org/download/PLACEHOLDER_om_jai_jagdish/om_jai_jagdish_hare.mp3",
+      "imageKey": "om-jai-jagdish"
+    }
+  ]
+}

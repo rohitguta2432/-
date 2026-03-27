@@ -1,0 +1,66 @@
+{
+  "id": "hanuman-chalisa",
+  "title": "Hanuman Chalisa",
+  "titleHi": "हनुमान चालीसा",
+  "author": "Tulsidas",
+  "category": "chalisa",
+  "type": "text",
+  "verses": [
+    {
+      "id": "doha-1",
+      "number": 1,
+      "section": "doha",
+      "sanskrit": "श्रीगुरु चरन सरोज रज निज मनु मुकुरु सुधारि ।\nबरनउँ रघुबर बिमल जसु जो दायकु फल चारि ॥",
+      "english": "Having cleansed the mirror of my mind with the dust of my Guru's lotus feet, I sing the pure glory of Lord Rama, which bestows the four fruits of life.",
+      "transliteration": "Shri guru charan saroj raj nij manu mukuru sudhari ।\nBaranaun raghubara bimala jasu jo daayaku phala chari ॥"
+    },
+    {
+      "id": "doha-2",
+      "number": 2,
+      "section": "doha",
+      "sanskrit": "बुद्धिहीन तनु जानिके सुमिरौं पवन कुमार ।\nबल बुधि बिद्या देहु मोहिं हरहु कलेस बिकार ॥",
+      "english": "Knowing myself to be ignorant, I meditate on you, O Son of the Wind! Grant me strength, wisdom, and knowledge, and remove all my miseries and flaws.",
+      "transliteration": "Buddhihina tanu jaanike sumiraun pavana kumara ।\nBala budhi bidyaa dehu mohin harahu kalesa bikaara ॥"
+    },
+    {
+      "id": "chaupai-1",
+      "number": 3,
+      "section": "chaupai",
+      "sanskrit": "जय हनुमान ज्ञान गुन सागर ।\nजय कपीस तिहुँ लोक उजागर ॥",
+      "english": "Victory to Hanuman, the ocean of wisdom and virtue. Victory to the Lord of monkeys, who illuminates all three worlds.",
+      "transliteration": "Jaya hanumaan gyaana guna saagara ।\nJaya kapeesa tihuun loka ujaagara ॥"
+    },
+    {
+      "id": "chaupai-2",
+      "number": 4,
+      "section": "chaupai",
+      "sanskrit": "राम दूत अतुलित बल धामा ।\nअंजनि पुत्र पवनसुत नामा ॥",
+      "english": "You are the messenger of Rama and the abode of incomparable strength. You are known as the son of Anjani and the son of the Wind God.",
+      "transliteration": "Raama doota atulita bala dhaamaa ।\nAnjani putra pavanasuta naamaa ॥"
+    },
+    {
+      "id": "chaupai-3",
+      "number": 5,
+      "section": "chaupai",
+      "sanskrit": "महाबीर बिक्रम बजरंगी ।\nकुमति निवार सुमति के संगी ॥",
+      "english": "O mighty hero, brave and with limbs as strong as a thunderbolt! You are the remover of evil thoughts and a companion of good sense.",
+      "transliteration": "Mahaaveera bikrama bajarangee ।\nKumati nivaara sumati ke sangee ॥"
+    },
+    {
+      "id": "chaupai-4",
+      "number": 6,
+      "section": "chaupai",
+      "sanskrit": "कंचन बरन बिराज सुबेसा ।\nकानन कुण्डल कुंचित केसा ॥",
+      "english": "Your complexion is golden and your attire is beautiful. You wear earrings in your ears and your hair is curly.",
+      "transliteration": "Kanchana barana biraaja subesaa ।\nKaanana kundala kunchita kesaa ॥"
+    },
+    {
+      "id": "chaupai-5",
+      "number": 7,
+      "section": "chaupai",
+      "sanskrit": "हाथ बज्र और ध्वजा बिराजे ।\nकाँधे मूँज जनेऊ साजे ॥",
+      "english": "In your hands shine the thunderbolt and the flag. On your shoulder is adorned the sacred thread made of munja grass.",
+      "transliteration": "Haatha bajra aura dhvajaa biraaje ।\nKaandhe moonja janeu saaje ॥"
+    }
+  ]
+}

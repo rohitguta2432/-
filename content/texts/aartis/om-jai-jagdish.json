@@ -1,0 +1,33 @@
+{
+  "id": "om-jai-jagdish",
+  "title": "Om Jai Jagdish Hare",
+  "titleHi": "ॐ जय जगदीश हरे",
+  "author": "Shradha Ram Phillouri",
+  "category": "aarti",
+  "type": "text",
+  "duration": "5:00",
+  "tag": "vishnu",
+  "verses": [
+    {
+      "id": "verse-1",
+      "number": 1,
+      "sanskrit": "ॐ जय जगदीश हरे, स्वामी जय जगदीश हरे ।\nभक्त जनों के संकट, क्षण में दूर करे ॥\nॐ जय जगदीश हरे ॥",
+      "english": "Om, glory to the Lord of the Universe! O Lord, glory to you! You instantly remove the troubles of your devotees. Om, glory to the Lord of the Universe!",
+      "transliteration": "Om jaya jagadeesha hare, swaamee jaya jagadeesha hare ।\nBhakta janon ke sankata, kshana men doora kare ॥\nOm jaya jagadeesha hare ॥"
+    },
+    {
+      "id": "verse-2",
+      "number": 2,
+      "sanskrit": "जो ध्यावे फल पावे, दुख बिनसे मन का ।\nसुख सम्पत्ति घर आवे, कष्ट मिटे तन का ॥\nॐ जय जगदीश हरे ॥",
+      "english": "Whoever meditates on you receives the fruit; the sorrow of the mind is destroyed. Happiness and prosperity come to the home; the suffering of the body is erased. Om, glory to the Lord of the Universe!",
+      "transliteration": "Jo dhyaave phala paave, dukha binase mana kaa ।\nSukha sampatti ghara aave, kashta mite tana kaa ॥\nOm jaya jagadeesha hare ॥"
+    },
+    {
+      "id": "verse-3",
+      "number": 3,
+      "sanskrit": "मात पिता तुम मेरे, शरण गहूँ मैं किसकी ।\nतुम बिन और न दूजा, आस करूँ मैं जिसकी ॥\nॐ जय जगदीश हरे ॥",
+      "english": "You are my mother and father; whose shelter shall I seek? Without you there is no other upon whom I can place my hope. Om, glory to the Lord of the Universe!",
+      "transliteration": "Maata pitaa tuma mere, sharana gahuun main kisakee ।\nTuma bina aura na doojaa, aasa karuun main jisakee ॥\nOm jaya jagadeesha hare ॥"
+    }
+  ]
+}
