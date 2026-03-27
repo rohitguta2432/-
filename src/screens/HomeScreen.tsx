@@ -1,0 +1,211 @@
+import React, { useEffect, useState } from 'react';
+import {
+  ScrollView,
+  View,
+  Text,
+  TouchableOpacity,
+  StyleSheet,
+} from 'react-native';
+import { useNavigation } from '@react-navigation/native';
+import { NativeStackNavigationProp } from '@react-navigation/native-stack';
+
+import Header from '../components/Header';
+import CategoryCard from '../components/CategoryCard';
+import QuoteCard from '../components/QuoteCard';
+import SadhanaTracker from '../components/SadhanaTracker';
+import { getPreference } from '../db/database';
+import { colors } from '../theme/colors';
+import { RootStackParamList } from '../navigation/RootNavigator';
+import quotesData from '../../content/daily-quotes.json';
+
+type HomeScreenNavProp = NativeStackNavigationProp<RootStackParamList>;
+
+const quotes = quotesData.quotes;
+
+export default function HomeScreen() {
+  const navigation = useNavigation<HomeScreenNavProp>();
+  const [userName, setUserName] = useState<string>('Devotee');
+
+  useEffect(() => {
+    let active = true;
+    getPreference('userName').then((name) => {
+      if (active && name) {
+        setUserName(name);
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const todayIndex = new Date().getDate() % quotes.length;
+  const todayQuote = quotes[todayIndex];
+
+  return (
+    <View style={styles.screen}>
+      <Header showSearch showMenu={false} />
+      <ScrollView
+        contentContainerStyle={styles.content}
+        showsVerticalScrollIndicator={false}
+      >
+        {/* Greeting Section */}
+        <View style={styles.section}>
+          <Text style={styles.namasteText}>NAMASTE, {userName.toUpperCase()}</Text>
+          <Text style={styles.taglineText}>
+            Embrace the{' '}
+            <Text style={styles.taglineItalic}>Divine Silence</Text>
+            {' '}within.
+          </Text>
+        </View>
+
+        {/* Daily Quote */}
+        <View style={styles.section}>
+          <QuoteCard quote={todayQuote.english} source={todayQuote.source} />
+          <TouchableOpacity style={styles.reflectButton} activeOpacity={0.7}>
+            <Text style={styles.reflectButtonText}>Reflect on Wisdom</Text>
+          </TouchableOpacity>
+        </View>
+
+        {/* Sacred Library */}
+        <View style={styles.section}>
+          <View style={styles.sectionHeader}>
+            <Text style={styles.sectionTitle}>Sacred Library</Text>
+            <TouchableOpacity activeOpacity={0.7}>
+              <Text style={styles.viewAllText}>View All</Text>
+            </TouchableOpacity>
+          </View>
+
+          <View style={styles.gridRow}>
+            <View style={styles.gridCell}>
+              <CategoryCard
+                icon="📖"
+                title="Ramayan"
+                subtitle="7 Kandas • 24k Verses"
+                onPress={() =>
+                  navigation.navigate('Collection', {
+                    category: 'ramayan',
+                    title: 'Ramayan',
+                  })
+                }
+              />
+            </View>
+            <View style={styles.gridCell}>
+              <CategoryCard
+                icon="⚔️"
+                title="Mahabharat"
+                subtitle="18 Parvas • Epic Journey"
+                onPress={() =>
+                  navigation.navigate('Collection', {
+                    category: 'mahabharat',
+                    title: 'Mahabharat',
+                  })
+                }
+              />
+            </View>
+          </View>
+
+          <View style={styles.gridRow}>
+            <View style={styles.gridCell}>
+              <CategoryCard
+                icon="🙏"
+                title="Chalisa"
+                subtitle="40 Verses • Daily Devotion"
+                onPress={() =>
+                  navigation.navigate('VerseReader', {
+                    contentId: 'hanuman-chalisa',
+                  })
+                }
+              />
+            </View>
+            <View style={styles.gridCell}>
+              <CategoryCard
+                icon="🔥"
+                title="Aarti"
+                subtitle="Rhythmic Praise • 12 Tracks"
+                onPress={() =>
+                  navigation.navigate('Collection', {
+                    category: 'aarti',
+                    title: 'Aarti Collection',
+                  })
+                }
+              />
+            </View>
+          </View>
+        </View>
+
+        {/* Sadhana Tracker */}
+        <View style={styles.section}>
+          <SadhanaTracker />
+        </View>
+      </ScrollView>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  screen: {
+    flex: 1,
+    backgroundColor: colors.background,
+  },
+  content: {
+    paddingBottom: 100,
+  },
+  section: {
+    marginTop: 24,
+    paddingHorizontal: 20,
+  },
+  namasteText: {
+    color: colors.goldAccent,
+    fontSize: 11,
+    letterSpacing: 2,
+    textTransform: 'uppercase',
+    marginBottom: 8,
+  },
+  taglineText: {
+    color: colors.textPrimary,
+    fontSize: 28,
+    fontWeight: 'bold',
+    lineHeight: 36,
+  },
+  taglineItalic: {
+    fontStyle: 'italic',
+  },
+  reflectButton: {
+    marginTop: 16,
+    borderWidth: 1,
+    borderColor: colors.goldAccent,
+    borderRadius: 20,
+    paddingVertical: 12,
+    paddingHorizontal: 24,
+    alignSelf: 'center',
+  },
+  reflectButtonText: {
+    color: colors.goldAccent,
+    fontSize: 14,
+    fontWeight: '600',
+    textAlign: 'center',
+  },
+  sectionHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginBottom: 12,
+  },
+  sectionTitle: {
+    color: colors.textPrimary,
+    fontSize: 18,
+    fontWeight: 'bold',
+  },
+  viewAllText: {
+    color: colors.goldAccent,
+    fontSize: 14,
+  },
+  gridRow: {
+    flexDirection: 'row',
+    gap: 12,
+    marginBottom: 12,
+  },
+  gridCell: {
+    flex: 1,
+  },
+});
