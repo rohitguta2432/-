@@ -1,10 +1,16 @@
 import React from 'react';
-import { View, Text } from 'react-native';
 import { NavigationContainer } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { Ionicons } from '@expo/vector-icons';
 import { colors } from '../theme/colors';
+
+import HomeScreen from '../screens/HomeScreen';
+import LibraryScreen from '../screens/LibraryScreen';
+import CollectionScreen from '../screens/CollectionScreen';
+import VerseReaderScreen from '../screens/VerseReaderScreen';
+import AudioPlayerScreen from '../screens/AudioPlayerScreen';
+import SettingsScreen from '../screens/SettingsScreen';
 
 export type RootStackParamList = {
   HomeTabs: undefined;
@@ -12,39 +18,6 @@ export type RootStackParamList = {
   VerseReader: { contentId: string };
   AudioPlayer: { trackId: string };
 };
-
-// Placeholder screens - will be replaced by actual screen files in later tasks
-function PlaceholderScreen({ name }: { name: string }) {
-  return (
-    <View style={{ flex: 1, backgroundColor: '#0D0D0D', justifyContent: 'center', alignItems: 'center' }}>
-      <Text style={{ color: '#FFF', fontSize: 20 }}>{name}</Text>
-    </View>
-  );
-}
-
-function HomeScreen() {
-  return <PlaceholderScreen name="Home" />;
-}
-
-function LibraryScreen() {
-  return <PlaceholderScreen name="Library" />;
-}
-
-function AudioPlayerScreen() {
-  return <PlaceholderScreen name="Player" />;
-}
-
-function SettingsScreen() {
-  return <PlaceholderScreen name="Settings" />;
-}
-
-function CollectionScreen() {
-  return <PlaceholderScreen name="Collection" />;
-}
-
-function VerseReaderScreen() {
-  return <PlaceholderScreen name="VerseReader" />;
-}
 
 const Tab = createBottomTabNavigator();
 
