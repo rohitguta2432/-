@@ -16,11 +16,13 @@ import Header from '../components/Header';
 import CategoryCard from '../components/CategoryCard';
 import QuoteCard from '../components/QuoteCard';
 import SadhanaTracker from '../components/SadhanaTracker';
+import StreakCalendar from '../components/StreakCalendar';
 import MiniPlayer from '../components/MiniPlayer';
 import { getPreference } from '../db/database';
 import { colors } from '../theme/colors';
 import { RootStackParamList } from '../navigation/RootNavigator';
 import PanchangCard from '../components/PanchangCard';
+import FestivalBanner from '../components/FestivalBanner';
 import quotesData from '../../content/daily-quotes.json';
 
 type HomeScreenNavProp = NativeStackNavigationProp<RootStackParamList>;
@@ -73,11 +75,34 @@ export default function HomeScreen() {
           <PanchangCard />
         </View>
 
+        {/* Festival Banner */}
+        <View style={styles.section}>
+          <FestivalBanner />
+        </View>
+
         {/* Daily Quote */}
         <View style={styles.section}>
           <QuoteCard quote={todayQuote.english} source={todayQuote.source} />
           <TouchableOpacity style={styles.reflectButton} activeOpacity={0.7} onPress={handleReflect}>
             <Text style={styles.reflectButtonText}>Reflect on Wisdom</Text>
+          </TouchableOpacity>
+        </View>
+
+        {/* Ask Krishna */}
+        <View style={styles.section}>
+          <TouchableOpacity
+            style={styles.askKrishnaCard}
+            onPress={() => navigation.navigate('AskKrishna')}
+            activeOpacity={0.7}
+          >
+            <Text style={styles.askKrishnaEmoji}>{'🙏'}</Text>
+            <View style={styles.askKrishnaText}>
+              <Text style={styles.askKrishnaTitle}>Ask Krishna</Text>
+              <Text style={styles.askKrishnaSubtitle}>
+                Find scriptural guidance for life's questions
+              </Text>
+            </View>
+            <Ionicons name="chevron-forward" size={20} color={colors.goldAccent} />
           </TouchableOpacity>
         </View>
 
@@ -152,6 +177,14 @@ export default function HomeScreen() {
           <SadhanaTracker />
         </View>
 
+        {/* Streak Calendar */}
+        <View style={styles.section}>
+          <View style={styles.sectionHeader}>
+            <Text style={styles.sectionTitle}>Sadhana Calendar</Text>
+          </View>
+          <StreakCalendar />
+        </View>
+
         {/* Reading Plans */}
         <View style={styles.section}>
           <View style={styles.sectionHeader}>
@@ -170,6 +203,24 @@ export default function HomeScreen() {
               <Text style={styles.readingPlansSub}>Structured paths for Gita, Chalisa, Aarti and more</Text>
             </View>
             <Ionicons name="chevron-forward" size={20} color={colors.textSecondary} />
+          </TouchableOpacity>
+        </View>
+
+        {/* Virtual Mandir */}
+        <View style={styles.section}>
+          <TouchableOpacity
+            style={styles.mandirCard}
+            onPress={() => navigation.navigate('Mandir' as any)}
+            activeOpacity={0.7}
+          >
+            <Text style={styles.mandirEmoji}>{'🛕'}</Text>
+            <View style={styles.readingPlansInfo}>
+              <Text style={styles.mandirTitle}>Virtual Mandir</Text>
+              <Text style={styles.readingPlansSub}>
+                Light a diya, ring the bell, play aarti
+              </Text>
+            </View>
+            <Ionicons name="chevron-forward" size={20} color={colors.primary} />
           </TouchableOpacity>
         </View>
       </ScrollView>
@@ -274,5 +325,50 @@ const styles = StyleSheet.create({
   readingPlansSub: {
     color: colors.textSecondary,
     fontSize: 12,
+  },
+  mandirCard: {
+    backgroundColor: colors.card,
+    borderRadius: 16,
+    padding: 18,
+    flexDirection: 'row',
+    alignItems: 'center',
+    borderWidth: 1,
+    borderColor: colors.primary,
+  },
+  mandirEmoji: {
+    fontSize: 32,
+    marginRight: 14,
+  },
+  mandirTitle: {
+    color: colors.primary,
+    fontSize: 17,
+    fontWeight: '700',
+    marginBottom: 4,
+  },
+  askKrishnaCard: {
+    backgroundColor: colors.card,
+    borderRadius: 16,
+    padding: 18,
+    flexDirection: 'row',
+    alignItems: 'center',
+    borderWidth: 1,
+    borderColor: colors.goldAccent,
+  },
+  askKrishnaEmoji: {
+    fontSize: 32,
+    marginRight: 14,
+  },
+  askKrishnaText: {
+    flex: 1,
+  },
+  askKrishnaTitle: {
+    color: colors.goldAccent,
+    fontSize: 17,
+    fontWeight: '700',
+    marginBottom: 4,
+  },
+  askKrishnaSubtitle: {
+    color: colors.textSecondary,
+    fontSize: 13,
   },
 });

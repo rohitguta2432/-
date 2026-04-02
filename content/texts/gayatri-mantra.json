@@ -1,0 +1,115 @@
+{
+  "id": "gayatri-mantra",
+  "title": "Gayatri Mantra",
+  "titleHi": "गायत्री मंत्र",
+  "author": "Rishi Vishwamitra (Rig Veda 3.62.10)",
+  "category": "mantra",
+  "type": "verse",
+  "verses": [
+    {
+      "id": "gayatri-full",
+      "number": 1,
+      "sanskrit": "ॐ भूर्भुवः स्वः\nतत्सवितुर्वरेण्यं\nभर्गो देवस्य धीमहि\nधियो यो नः प्रचोदयात्॥",
+      "english": "We meditate on the divine light of the effulgent Sun (Savitur). May that supreme radiance illuminate our intellect and guide us on the path of righteousness.",
+      "transliteration": "Om Bhur Bhuvah Svah\nTat Savitur Varenyam\nBhargo Devasya Dheemahi\nDhiyo Yo Nah Prachodayaat"
+    },
+    {
+      "id": "gayatri-om",
+      "number": 2,
+      "sanskrit": "ॐ",
+      "english": "Om — The primordial sound; the essence of the ultimate reality, Brahman. It represents the past, present, and future, and the source from which all creation emerges.",
+      "transliteration": "Om"
+    },
+    {
+      "id": "gayatri-bhur",
+      "number": 3,
+      "sanskrit": "भूः",
+      "english": "Bhuh — The physical plane of existence; the earth. It represents the body and material world, the realm of being and existence.",
+      "transliteration": "Bhuh"
+    },
+    {
+      "id": "gayatri-bhuvah",
+      "number": 4,
+      "sanskrit": "भुवः",
+      "english": "Bhuvah — The astral or subtle plane; the atmosphere. It represents prana (life force), the intermediate realm between physical and celestial.",
+      "transliteration": "Bhuvah"
+    },
+    {
+      "id": "gayatri-svah",
+      "number": 5,
+      "sanskrit": "स्वः",
+      "english": "Svah — The celestial plane; heaven. It represents the soul and the realm of the divine, the space of pure consciousness.",
+      "transliteration": "Svah"
+    },
+    {
+      "id": "gayatri-tat",
+      "number": 6,
+      "sanskrit": "तत्",
+      "english": "Tat — That; referring to the ultimate reality, Brahman. It points to the divine essence that is beyond name and form.",
+      "transliteration": "Tat"
+    },
+    {
+      "id": "gayatri-savitur",
+      "number": 7,
+      "sanskrit": "सवितुः",
+      "english": "Savituh — Of the Sun (Savitur); the divine source of light and life. Savitur is the creative power of the Sun, the generator and inspirer of all.",
+      "transliteration": "Savituh"
+    },
+    {
+      "id": "gayatri-varenyam",
+      "number": 8,
+      "sanskrit": "वरेण्यं",
+      "english": "Varenyam — Most worthy of worship; the most excellent and desirable. That which is supremely adorable and fit to be chosen above all else.",
+      "transliteration": "Varenyam"
+    },
+    {
+      "id": "gayatri-bhargo",
+      "number": 9,
+      "sanskrit": "भर्गो",
+      "english": "Bhargo — Effulgence, radiance, splendor. The divine light that destroys ignorance and sin, purifying the mind and illuminating truth.",
+      "transliteration": "Bhargo"
+    },
+    {
+      "id": "gayatri-devasya",
+      "number": 10,
+      "sanskrit": "देवस्य",
+      "english": "Devasya — Of the divine, of the luminous one. Referring to the supreme God, the source of all light and knowledge.",
+      "transliteration": "Devasya"
+    },
+    {
+      "id": "gayatri-dheemahi",
+      "number": 11,
+      "sanskrit": "धीमहि",
+      "english": "Dheemahi — We meditate upon; we contemplate. An invocation to focus the mind in deep meditation on the divine radiance.",
+      "transliteration": "Dheemahi"
+    },
+    {
+      "id": "gayatri-dhiyo",
+      "number": 12,
+      "sanskrit": "धियो",
+      "english": "Dhiyo — Intellects, understanding, wisdom. Our power of discrimination and higher reasoning faculty.",
+      "transliteration": "Dhiyo"
+    },
+    {
+      "id": "gayatri-yo",
+      "number": 13,
+      "sanskrit": "यो",
+      "english": "Yo — Who; the one that. Referring to the divine being who guides and inspires all minds.",
+      "transliteration": "Yo"
+    },
+    {
+      "id": "gayatri-nah",
+      "number": 14,
+      "sanskrit": "नः",
+      "english": "Nah — Our, of us. A collective prayer encompassing all beings, not just the individual.",
+      "transliteration": "Nah"
+    },
+    {
+      "id": "gayatri-prachodayaat",
+      "number": 15,
+      "sanskrit": "प्रचोदयात्",
+      "english": "Prachodayaat — May inspire, may illuminate, may guide. The prayer's culmination — asking the divine to propel our intellects toward truth and righteousness.",
+      "transliteration": "Prachodayaat"
+    }
+  ]
+}

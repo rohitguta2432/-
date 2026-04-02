@@ -13,6 +13,8 @@ import AudioPlayerScreen from '../screens/AudioPlayerScreen';
 import SettingsScreen from '../screens/SettingsScreen';
 import SearchScreen from '../screens/SearchScreen';
 import ReadingPlansScreen from '../screens/ReadingPlansScreen';
+import MandirScreen from '../screens/MandirScreen';
+import AskKrishnaScreen from '../screens/AskKrishnaScreen';
 
 export type RootStackParamList = {
   HomeTabs: undefined;
@@ -20,6 +22,8 @@ export type RootStackParamList = {
   VerseReader: { contentId: string };
   Search: undefined;
   ReadingPlans: undefined;
+  Mandir: undefined;
+  AskKrishna: undefined;
 };
 
 const Tab = createBottomTabNavigator();
@@ -73,6 +77,8 @@ export function RootNavigator() {
         <Stack.Screen name="VerseReader" component={VerseReaderScreen} />
         <Stack.Screen name="Search" component={SearchScreen} />
         <Stack.Screen name="ReadingPlans" component={ReadingPlansScreen} />
+        <Stack.Screen name="Mandir" component={MandirScreen} />
+        <Stack.Screen name="AskKrishna" component={AskKrishnaScreen} />
       </Stack.Navigator>
     </NavigationContainer>
   );

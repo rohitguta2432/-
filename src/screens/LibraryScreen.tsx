@@ -35,9 +35,13 @@ interface Category {
 
 const CATEGORIES: Category[] = [
   { id: 'ramayan', title: 'Ramayan', titleHi: 'रामायण', icon: '📖', subtitle: 'Ramcharitmanas by Tulsidas' },
+  { id: 'sunderkand', title: 'Sunderkand', titleHi: 'सुन्दरकाण्ड', icon: '🐒', subtitle: 'Hanuman\'s Journey to Lanka' },
   { id: 'gita', title: 'Bhagavad Gita', titleHi: 'भगवद् गीता', icon: '🙏', subtitle: '18 Chapters • 700 Verses' },
   { id: 'chalisa', title: 'Chalisa', titleHi: 'चालीसा', icon: '📿', subtitle: 'Hanuman Chalisa & more' },
   { id: 'aarti', title: 'Aarti', titleHi: 'आरती', icon: '🔥', subtitle: 'Devotional Praise Songs' },
+  { id: 'gayatri-mantra', title: 'Gayatri Mantra', titleHi: 'गायत्री मंत्र', icon: '☀️', subtitle: 'Word-by-word Explanation' },
+  { id: 'vishnu-sahasranamam', title: 'Vishnu Sahasranamam', titleHi: 'विष्णु सहस्रनाम', icon: '🕉', subtitle: '1000 Names of Vishnu' },
+  { id: 'shiv-tandav', title: 'Shiv Tandav Stotram', titleHi: 'शिव तांडव स्तोत्रम्', icon: '🔱', subtitle: 'Ravana\'s Hymn to Shiva' },
 ];
 
 // ---------------------------------------------------------------------------
@@ -48,12 +52,21 @@ export default function LibraryScreen() {
   const navigation = useNavigation<LibraryNavigationProp>();
   const insets = useSafeAreaInsets();
 
+  // Categories that map directly to a VerseReader contentId
+  const VERSE_READER_MAP: Record<string, string> = {
+    'chalisa': 'hanuman-chalisa',
+    'gita': 'gita-ch01',
+    'sunderkand': 'sunderkand',
+    'gayatri-mantra': 'gayatri-mantra',
+    'vishnu-sahasranamam': 'vishnu-sahasranamam',
+    'shiv-tandav': 'shiv-tandav',
+  };
+
   const handleCategoryPress = useCallback(
     (category: Category) => {
-      if (category.id === 'chalisa') {
-        navigation.navigate('VerseReader', { contentId: 'hanuman-chalisa' });
-      } else if (category.id === 'gita') {
-        navigation.navigate('VerseReader', { contentId: 'gita-ch01' });
+      const contentId = VERSE_READER_MAP[category.id];
+      if (contentId) {
+        navigation.navigate('VerseReader', { contentId });
       } else {
         navigation.navigate('Collection', {
           category: category.id,

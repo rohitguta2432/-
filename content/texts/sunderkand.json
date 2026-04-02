@@ -1,0 +1,45 @@
+{
+  "id": "sunderkand",
+  "title": "Sunderkand",
+  "titleHi": "सुन्दरकाण्ड",
+  "author": "Goswami Tulsidas",
+  "category": "ramayan",
+  "type": "verse",
+  "verses": [
+    {
+      "id": "sunderkand-doha-1",
+      "number": 1,
+      "sanskrit": "जामवंत के बचन सुहाए। सुनि हनुमंत हृदय अति भाए॥\nतब लगि मोहि परिखेहु तुम्ह भाई। सहि दुख कंद मूल फल खाई॥",
+      "english": "Hanuman was greatly pleased to hear the encouraging words of Jambavan. He said: 'Wait for me, brothers, sustaining yourselves on roots, tubers, and fruits, enduring hardship.'",
+      "transliteration": "Jaamavant ke bachan suhaae. Suni Hanumant hriday ati bhaae.\nTab lagi mohi parikhahu tumh bhaai. Sahi dukh kand mool phal khaai."
+    },
+    {
+      "id": "sunderkand-doha-2",
+      "number": 2,
+      "sanskrit": "जब लगि आवौं सीतहि देखी। होइहि काजु मोहि हरष बिसेषी॥\nयह कहि नाइ सबन्हि कहुँ माथा। चलेउ हरषि हियँ धरि रघुनाथा॥",
+      "english": "Hanuman declared: 'I will return after seeing Sita; the task shall be accomplished, I have great joy in my heart.' Saying this, he bowed to all and set forth with Lord Rama enshrined in his heart.",
+      "transliteration": "Jab lagi aavaun Seetahi dekhi. Hoihi kaaju mohi harash biseshi.\nYah kahi naai sabanhi kahun maatha. Chaleu harashi hiyan dhari Raghunaatha."
+    },
+    {
+      "id": "sunderkand-doha-3",
+      "number": 3,
+      "sanskrit": "सिंधु तीर एक भूधर सुंदर। कौतुक कूदि चढ़ेउ ता ऊपर॥\nबार बार रघुबीर सँभारी। तरकेउ पवनतनय बल भारी॥",
+      "english": "On the shore of the ocean stood a beautiful mountain. Playfully leaping, Hanuman climbed to its summit. Remembering Lord Rama again and again, the mighty son of the Wind God soared into the sky.",
+      "transliteration": "Sindhu teer ek bhoodhar sundar. Kautuk koodi chadeu taa oopar.\nBaar baar Raghubeer sambhaari. Tarkeu Pavantnay bal bhaari."
+    },
+    {
+      "id": "sunderkand-doha-4",
+      "number": 4,
+      "sanskrit": "जेहिं गिरि चरन देइ हनुमंता। चलेउ सो गा पाताल तुरंता॥\nजिमि अमोघ रघुपति कर बाना। एही भाँति चलेउ हनुमाना॥",
+      "english": "The mountain on which Hanuman placed his foot instantly sank into the netherworld. Just as an arrow shot by Lord Rama never misses its mark, so did Hanuman fly forth with unstoppable force.",
+      "transliteration": "Jehi giri charan dei Hanumanta. Chaleu so ga paataal turanta.\nJimi amogh Raghupati kar baana. Ehi bhaanti chaleu Hanumaana."
+    },
+    {
+      "id": "sunderkand-doha-5",
+      "number": 5,
+      "sanskrit": "जलनिधि रघुपति दूत बिचारी। तैं मैनाक होहि श्रम हारी॥\nहनूमान तेहि परसा कर। पुनि कीन्ह प्रनाम चरन धरि सिर॥",
+      "english": "The Ocean, recognizing Hanuman as Rama's messenger, asked Mount Mainaka to rise and offer rest. Hanuman touched the mountain with his hand, bowed at its feet, and then continued his journey without delay.",
+      "transliteration": "Jalanidhi Raghupati doot bichaari. Tain Mainaak hohi shram haari.\nHanumaan tehi parsa kar. Puni keenha pranaam charan dhari sir."
+    }
+  ]
+}

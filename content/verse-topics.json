@@ -1,0 +1,401 @@
+{
+  "version": 1,
+  "topicVocabulary": [
+    "karma", "dharma", "grief", "fear", "duty", "love", "death",
+    "meditation", "devotion", "anger", "peace", "detachment", "surrender",
+    "knowledge", "action", "faith", "compassion", "courage", "ego",
+    "desire", "war", "family", "confusion", "wisdom", "self", "yoga",
+    "prayer", "protection", "strength", "service"
+  ],
+  "verses": [
+    {
+      "verseId": "bg-1-1",
+      "contentId": "gita-ch01",
+      "summary": "Dhritarashtra asks Sanjaya what his sons and the Pandavas did at Kurukshetra.",
+      "topics": ["war", "family", "duty", "dharma", "confusion"]
+    },
+    {
+      "verseId": "bg-1-2",
+      "contentId": "gita-ch01",
+      "summary": "Duryodhana approaches his teacher after seeing the Pandava army.",
+      "topics": ["war", "fear", "ego", "duty"]
+    },
+    {
+      "verseId": "bg-1-3",
+      "contentId": "gita-ch01",
+      "summary": "Duryodhana points out the great army of the Pandavas arranged by Drupada's son.",
+      "topics": ["war", "fear", "ego", "courage"]
+    },
+    {
+      "verseId": "hc-doha-1",
+      "contentId": "hanuman-chalisa",
+      "summary": "Cleansing the mirror of the mind with the Guru's grace to narrate Rama's glory.",
+      "topics": ["devotion", "surrender", "prayer", "wisdom", "faith"]
+    },
+    {
+      "verseId": "hc-doha-2",
+      "contentId": "hanuman-chalisa",
+      "summary": "Remembering Hanuman for strength, wisdom, and removal of sorrows.",
+      "topics": ["prayer", "strength", "knowledge", "devotion", "protection"]
+    },
+    {
+      "verseId": "hc-chaupai-1",
+      "contentId": "hanuman-chalisa",
+      "summary": "Victory to Hanuman, ocean of wisdom, illuminator of three worlds.",
+      "topics": ["devotion", "wisdom", "strength", "courage", "prayer"]
+    },
+    {
+      "verseId": "hc-chaupai-2",
+      "contentId": "hanuman-chalisa",
+      "summary": "Hanuman is the messenger of Rama, the abode of incomparable strength.",
+      "topics": ["strength", "devotion", "service", "duty"]
+    },
+    {
+      "verseId": "hc-chaupai-3",
+      "contentId": "hanuman-chalisa",
+      "summary": "Mighty hero who removes evil thoughts and companions the wise.",
+      "topics": ["courage", "strength", "wisdom", "protection"]
+    },
+    {
+      "verseId": "hc-chaupai-4",
+      "contentId": "hanuman-chalisa",
+      "summary": "Hanuman's golden complexion and beautiful attire are described.",
+      "topics": ["devotion", "prayer"]
+    },
+    {
+      "verseId": "hc-chaupai-5",
+      "contentId": "hanuman-chalisa",
+      "summary": "Hanuman holds the thunderbolt and flag, adorned with the sacred thread.",
+      "topics": ["strength", "devotion", "courage"]
+    },
+    {
+      "verseId": "hc-chaupai-6",
+      "contentId": "hanuman-chalisa",
+      "summary": "Son of Shiva and delight of Kesari, revered throughout the world.",
+      "topics": ["devotion", "strength", "faith"]
+    },
+    {
+      "verseId": "hc-chaupai-7",
+      "contentId": "hanuman-chalisa",
+      "summary": "Hanuman is learned, virtuous, and eager to serve Lord Rama.",
+      "topics": ["knowledge", "wisdom", "service", "duty", "devotion"]
+    },
+    {
+      "verseId": "hc-chaupai-8",
+      "contentId": "hanuman-chalisa",
+      "summary": "Hanuman delights in listening to stories of Rama; Ram, Lakshman, Sita dwell in his heart.",
+      "topics": ["devotion", "love", "surrender", "faith"]
+    },
+    {
+      "verseId": "hc-chaupai-9",
+      "contentId": "hanuman-chalisa",
+      "summary": "Assuming a tiny form for Sita and a fearsome form to burn Lanka.",
+      "topics": ["courage", "action", "devotion", "strength"]
+    },
+    {
+      "verseId": "hc-chaupai-10",
+      "contentId": "hanuman-chalisa",
+      "summary": "In colossal form, Hanuman slaughtered demons and accomplished Rama's tasks.",
+      "topics": ["courage", "action", "strength", "duty"]
+    },
+    {
+      "verseId": "hc-chaupai-11",
+      "contentId": "hanuman-chalisa",
+      "summary": "Hanuman brought the Sanjeevani herb and restored Lakshman to life.",
+      "topics": ["service", "compassion", "courage", "devotion"]
+    },
+    {
+      "verseId": "hc-chaupai-12",
+      "contentId": "hanuman-chalisa",
+      "summary": "Lord Rama praised Hanuman, calling him as dear as brother Bharata.",
+      "topics": ["love", "devotion", "family", "faith"]
+    },
+    {
+      "verseId": "hc-chaupai-13",
+      "contentId": "hanuman-chalisa",
+      "summary": "Thousands sing Hanuman's glory; Rama clasped him to his chest.",
+      "topics": ["devotion", "love", "surrender"]
+    },
+    {
+      "verseId": "hc-chaupai-14",
+      "contentId": "hanuman-chalisa",
+      "summary": "Sages like Sanaka, Brahma, Narada, and the serpent king honor Hanuman.",
+      "topics": ["wisdom", "devotion", "knowledge"]
+    },
+    {
+      "verseId": "hc-chaupai-15",
+      "contentId": "hanuman-chalisa",
+      "summary": "Even Yama, Kubera, and scholars cannot fully describe Hanuman's glory.",
+      "topics": ["devotion", "wisdom", "strength"]
+    },
+    {
+      "verseId": "hc-chaupai-16",
+      "contentId": "hanuman-chalisa",
+      "summary": "Hanuman served Sugriva, uniting him with Rama and restoring his kingdom.",
+      "topics": ["service", "duty", "compassion", "action"]
+    },
+    {
+      "verseId": "hc-chaupai-17",
+      "contentId": "hanuman-chalisa",
+      "summary": "Vibhishana heeded Hanuman's counsel and became Lord of Lanka.",
+      "topics": ["wisdom", "courage", "dharma", "action"]
+    },
+    {
+      "verseId": "hc-chaupai-18",
+      "contentId": "hanuman-chalisa",
+      "summary": "Hanuman swallowed the sun thinking it a sweet fruit.",
+      "topics": ["courage", "strength", "action"]
+    },
+    {
+      "verseId": "hc-chaupai-19",
+      "contentId": "hanuman-chalisa",
+      "summary": "Carrying Rama's ring, Hanuman leapt across the ocean.",
+      "topics": ["devotion", "courage", "faith", "action"]
+    },
+    {
+      "verseId": "hc-chaupai-20",
+      "contentId": "hanuman-chalisa",
+      "summary": "All difficult tasks of the world become easy with Hanuman's grace.",
+      "topics": ["faith", "surrender", "devotion", "protection"]
+    },
+    {
+      "verseId": "hc-chaupai-21",
+      "contentId": "hanuman-chalisa",
+      "summary": "Hanuman guards the door of Rama's abode; none may enter without his leave.",
+      "topics": ["devotion", "duty", "protection", "surrender"]
+    },
+    {
+      "verseId": "hc-chaupai-22",
+      "contentId": "hanuman-chalisa",
+      "summary": "All joy comes by taking refuge in Hanuman; with his protection there is no fear.",
+      "topics": ["surrender", "peace", "protection", "faith"]
+    },
+    {
+      "verseId": "hc-chaupai-23",
+      "contentId": "hanuman-chalisa",
+      "summary": "Hanuman alone can contain his own splendour; all three worlds tremble at his roar.",
+      "topics": ["strength", "courage", "power"]
+    },
+    {
+      "verseId": "hc-chaupai-24",
+      "contentId": "hanuman-chalisa",
+      "summary": "Evil spirits dare not come near when Hanuman's name is uttered.",
+      "topics": ["protection", "faith", "courage", "fear"]
+    },
+    {
+      "verseId": "hc-chaupai-25",
+      "contentId": "hanuman-chalisa",
+      "summary": "Diseases are destroyed and pain removed by chanting Hanuman's name.",
+      "topics": ["protection", "peace", "devotion", "prayer"]
+    },
+    {
+      "verseId": "hc-chaupai-26",
+      "contentId": "hanuman-chalisa",
+      "summary": "Hanuman frees from troubles those who remember him in thought, deed, and word.",
+      "topics": ["devotion", "meditation", "protection", "surrender"]
+    },
+    {
+      "verseId": "hc-chaupai-27",
+      "contentId": "hanuman-chalisa",
+      "summary": "Rama the ascetic king reigns supreme; Hanuman accomplishes all his tasks.",
+      "topics": ["duty", "service", "devotion", "action"]
+    },
+    {
+      "verseId": "hc-chaupai-28",
+      "contentId": "hanuman-chalisa",
+      "summary": "Whoever brings a wish to Hanuman receives the boundless fruit of life.",
+      "topics": ["faith", "devotion", "prayer", "desire"]
+    },
+    {
+      "verseId": "hc-chaupai-29",
+      "contentId": "hanuman-chalisa",
+      "summary": "Hanuman's glory prevails through all four ages; his fame illuminates the world.",
+      "topics": ["devotion", "strength", "wisdom"]
+    },
+    {
+      "verseId": "hc-chaupai-30",
+      "contentId": "hanuman-chalisa",
+      "summary": "Protector of saints, destroyer of demons, beloved of Lord Rama.",
+      "topics": ["protection", "devotion", "courage", "service"]
+    },
+    {
+      "verseId": "hc-chaupai-31",
+      "contentId": "hanuman-chalisa",
+      "summary": "Hanuman bestows the eight siddhis and nine treasures, blessed by Mother Janaki.",
+      "topics": ["devotion", "wisdom", "faith", "surrender"]
+    },
+    {
+      "verseId": "hc-chaupai-32",
+      "contentId": "hanuman-chalisa",
+      "summary": "Hanuman holds the essence of devotion to Rama; may he ever remain Rama's servant.",
+      "topics": ["devotion", "surrender", "love", "service"]
+    },
+    {
+      "verseId": "hc-chaupai-33",
+      "contentId": "hanuman-chalisa",
+      "summary": "Through devotion to Hanuman one attains Rama and forgets the sorrows of countless births.",
+      "topics": ["devotion", "grief", "surrender", "karma"]
+    },
+    {
+      "verseId": "hc-chaupai-34",
+      "contentId": "hanuman-chalisa",
+      "summary": "At life's end one goes to Rama's abode and is called a devotee of Hari in every birth.",
+      "topics": ["death", "devotion", "faith", "karma"]
+    },
+    {
+      "verseId": "hc-chaupai-35",
+      "contentId": "hanuman-chalisa",
+      "summary": "One need not worship any other deity; serving Hanuman alone bestows all happiness.",
+      "topics": ["devotion", "surrender", "peace", "faith"]
+    },
+    {
+      "verseId": "hc-chaupai-36",
+      "contentId": "hanuman-chalisa",
+      "summary": "All troubles and pain are removed for one who remembers the mighty hero Hanuman.",
+      "topics": ["protection", "grief", "peace", "courage"]
+    },
+    {
+      "verseId": "hc-chaupai-37",
+      "contentId": "hanuman-chalisa",
+      "summary": "Victory to Hanuman! Bestow grace upon me as a Guru would upon a disciple.",
+      "topics": ["devotion", "surrender", "wisdom", "prayer"]
+    },
+    {
+      "verseId": "hc-chaupai-38",
+      "contentId": "hanuman-chalisa",
+      "summary": "Whoever recites this Chalisa a hundred times is freed from bondage and attains happiness.",
+      "topics": ["devotion", "karma", "peace", "prayer"]
+    },
+    {
+      "verseId": "hc-chaupai-39",
+      "contentId": "hanuman-chalisa",
+      "summary": "Whoever reads the Hanuman Chalisa attains perfection; Lord Shiva is witness.",
+      "topics": ["devotion", "faith", "wisdom", "prayer"]
+    },
+    {
+      "verseId": "hc-chaupai-40",
+      "contentId": "hanuman-chalisa",
+      "summary": "Tulsidas is ever the servant of Lord Hari; O Lord, make your abode in my heart.",
+      "topics": ["devotion", "surrender", "love", "prayer"]
+    },
+    {
+      "verseId": "hc-doha-final",
+      "contentId": "hanuman-chalisa",
+      "summary": "O Son of the Wind, remover of afflictions, embodiment of auspiciousness; dwell in my heart with Rama, Lakshman, and Sita.",
+      "topics": ["devotion", "protection", "peace", "surrender"]
+    },
+    {
+      "verseId": "verse-1",
+      "contentId": "om-jai-jagdish",
+      "summary": "Glory to the Lord of the Universe who instantly removes the troubles of devotees.",
+      "topics": ["devotion", "prayer", "protection", "faith"]
+    },
+    {
+      "verseId": "verse-2",
+      "contentId": "om-jai-jagdish",
+      "summary": "Whoever meditates on the Lord receives fruit; sorrow and suffering are erased.",
+      "topics": ["meditation", "peace", "devotion", "grief"]
+    },
+    {
+      "verseId": "verse-3",
+      "contentId": "om-jai-jagdish",
+      "summary": "You are my mother and father; without you there is no other refuge.",
+      "topics": ["surrender", "love", "family", "faith"]
+    }
+  ],
+  "topicSynonyms": {
+    "sad": ["grief"],
+    "sadness": ["grief"],
+    "sorrow": ["grief"],
+    "depressed": ["grief", "peace"],
+    "depression": ["grief", "peace"],
+    "anxious": ["fear", "peace"],
+    "anxiety": ["fear", "peace"],
+    "worried": ["fear"],
+    "stress": ["peace", "meditation"],
+    "stressed": ["peace", "meditation"],
+    "work": ["karma", "action", "duty"],
+    "job": ["karma", "action", "duty"],
+    "career": ["karma", "action", "duty"],
+    "relationship": ["love", "family", "detachment"],
+    "marriage": ["love", "family", "duty"],
+    "parents": ["family", "duty", "love"],
+    "children": ["family", "love", "duty"],
+    "money": ["desire", "detachment", "karma"],
+    "wealth": ["desire", "detachment", "karma"],
+    "die": ["death"],
+    "dying": ["death"],
+    "lost": ["grief", "confusion"],
+    "confused": ["confusion", "wisdom"],
+    "purpose": ["dharma", "duty", "self"],
+    "meaning": ["dharma", "wisdom", "self"],
+    "pray": ["prayer", "devotion"],
+    "praying": ["prayer", "devotion"],
+    "god": ["devotion", "faith", "surrender"],
+    "worship": ["devotion", "prayer"],
+    "meditate": ["meditation"],
+    "calm": ["peace", "meditation"],
+    "relax": ["peace", "meditation"],
+    "forgive": ["compassion", "peace", "detachment"],
+    "forgiveness": ["compassion", "peace"],
+    "revenge": ["anger", "detachment", "peace"],
+    "hate": ["anger", "compassion"],
+    "jealous": ["ego", "desire", "detachment"],
+    "jealousy": ["ego", "desire"],
+    "proud": ["ego", "detachment"],
+    "pride": ["ego", "detachment"],
+    "selfish": ["ego", "service"],
+    "help": ["service", "compassion"],
+    "serve": ["service", "devotion"],
+    "afraid": ["fear", "courage"],
+    "scared": ["fear", "courage"],
+    "brave": ["courage"],
+    "bravery": ["courage", "strength"],
+    "strong": ["strength", "courage"],
+    "weak": ["strength", "courage", "faith"],
+    "lonely": ["love", "devotion", "peace"],
+    "alone": ["self", "meditation", "peace"],
+    "hopeless": ["faith", "surrender", "devotion"],
+    "hope": ["faith", "devotion"],
+    "suffering": ["grief", "detachment", "karma"],
+    "pain": ["grief", "detachment"],
+    "soul": ["self", "knowledge", "wisdom"],
+    "mind": ["meditation", "peace", "self"],
+    "body": ["yoga", "self", "detachment"],
+    "truth": ["knowledge", "wisdom", "dharma"],
+    "right": ["dharma", "duty"],
+    "wrong": ["dharma", "confusion"],
+    "sin": ["karma", "dharma", "surrender"],
+    "punish": ["karma", "dharma"],
+    "fight": ["war", "courage", "duty"],
+    "battle": ["war", "courage"],
+    "enemy": ["war", "anger", "detachment"],
+    "friend": ["love", "compassion", "family"],
+    "betray": ["grief", "detachment", "anger"],
+    "trust": ["faith", "surrender"],
+    "give": ["surrender", "service", "detachment"],
+    "let go": ["detachment", "surrender", "peace"],
+    "attachment": ["detachment", "desire"],
+    "freedom": ["detachment", "self", "peace"],
+    "liberation": ["self", "knowledge", "detachment"],
+    "moksha": ["self", "knowledge", "detachment"],
+    "heaven": ["devotion", "karma", "faith"],
+    "hell": ["karma", "fear"],
+    "temple": ["devotion", "prayer"],
+    "mantra": ["meditation", "prayer", "devotion"],
+    "angry": ["anger"],
+    "wrath": ["anger"],
+    "lazy": ["action", "karma"],
+    "sloth": ["action", "karma"],
+    "grateful": ["devotion", "faith"],
+    "gratitude": ["devotion", "faith"],
+    "motivated": ["action", "duty"],
+    "struggle": ["karma", "courage"],
+    "bhakti": ["devotion"],
+    "rebirth": ["death", "karma"],
+    "bliss": ["peace", "devotion"],
+    "joy": ["peace", "devotion"],
+    "happy": ["peace", "devotion"],
+    "guru": ["wisdom", "surrender", "devotion"]
+  }
+}

@@ -18,6 +18,10 @@ import { RootStackParamList } from '../navigation/RootNavigator';
 import hanumanChalisa from '../../content/texts/hanuman-chalisa.json';
 import gitaChapter01 from '../../content/texts/bhagavad-gita/chapter-01.json';
 import omJaiJagdish from '../../content/texts/aartis/om-jai-jagdish.json';
+import sunderkand from '../../content/texts/sunderkand.json';
+import vishnuSahasranamam from '../../content/texts/vishnu-sahasranamam.json';
+import gayatriMantra from '../../content/texts/gayatri-mantra.json';
+import shivTandav from '../../content/texts/shiv-tandav.json';
 
 // ---------------------------------------------------------------------------
 // Content map
@@ -27,6 +31,10 @@ const CONTENT_MAP: Record<string, any> = {
   'hanuman-chalisa': hanumanChalisa,
   'gita-ch01': gitaChapter01,
   'om-jai-jagdish': omJaiJagdish,
+  'sunderkand': sunderkand,
+  'vishnu-sahasranamam': vishnuSahasranamam,
+  'gayatri-mantra': gayatriMantra,
+  'shiv-tandav': shivTandav,
 };
 
 // ---------------------------------------------------------------------------

@@ -1,0 +1,150 @@
+{
+  "id": "vishnu-sahasranamam",
+  "title": "Vishnu Sahasranamam",
+  "titleHi": "विष्णु सहस्रनाम",
+  "author": "Bhishma Pitamaha (Mahabharata)",
+  "category": "mantra",
+  "type": "verse",
+  "verses": [
+    {
+      "id": "vsn-1",
+      "number": 1,
+      "sanskrit": "विश्वम्",
+      "english": "Vishvam — The all-pervading one; He who is the universe itself, present in everything that exists.",
+      "transliteration": "Vishvam"
+    },
+    {
+      "id": "vsn-2",
+      "number": 2,
+      "sanskrit": "विष्णुः",
+      "english": "Vishnuh — The one who pervades everywhere; He who enters and permeates all of creation.",
+      "transliteration": "Vishnuh"
+    },
+    {
+      "id": "vsn-3",
+      "number": 3,
+      "sanskrit": "वषट्कारः",
+      "english": "Vashatkaarah — He for whom the sacrificial mantras are chanted; the lord of all yajnas.",
+      "transliteration": "Vashatkaarah"
+    },
+    {
+      "id": "vsn-4",
+      "number": 4,
+      "sanskrit": "भूतभव्यभवत्प्रभुः",
+      "english": "Bhuta-bhavya-bhavat-prabhuh — The master of the past, present, and future; the lord of all time.",
+      "transliteration": "Bhoota-bhavya-bhavat-prabhuh"
+    },
+    {
+      "id": "vsn-5",
+      "number": 5,
+      "sanskrit": "भूतकृत्",
+      "english": "Bhootakrit — The creator of all beings; He who brings all creatures into existence.",
+      "transliteration": "Bhootakrit"
+    },
+    {
+      "id": "vsn-6",
+      "number": 6,
+      "sanskrit": "भूतभृत्",
+      "english": "Bhootabhrit — The sustainer of all beings; He who nourishes and supports all creation.",
+      "transliteration": "Bhootabhrit"
+    },
+    {
+      "id": "vsn-7",
+      "number": 7,
+      "sanskrit": "भावः",
+      "english": "Bhaavah — Pure existence itself; He who is the essence of all that is.",
+      "transliteration": "Bhaavah"
+    },
+    {
+      "id": "vsn-8",
+      "number": 8,
+      "sanskrit": "भूतात्मा",
+      "english": "Bhootatmaa — The soul of all beings; He who dwells as the inner self in every creature.",
+      "transliteration": "Bhootatmaa"
+    },
+    {
+      "id": "vsn-9",
+      "number": 9,
+      "sanskrit": "भूतभावनः",
+      "english": "Bhootabhaavanah — He who nourishes and causes all beings to flourish and grow.",
+      "transliteration": "Bhootabhaavanah"
+    },
+    {
+      "id": "vsn-10",
+      "number": 10,
+      "sanskrit": "पूतात्मा",
+      "english": "Pootatmaa — The supremely pure soul; He whose nature is untouched by any impurity.",
+      "transliteration": "Pootatmaa"
+    },
+    {
+      "id": "vsn-11",
+      "number": 11,
+      "sanskrit": "परमात्मा",
+      "english": "Paramatmaa — The supreme soul; the highest self who transcends all individual souls.",
+      "transliteration": "Paramatmaa"
+    },
+    {
+      "id": "vsn-12",
+      "number": 12,
+      "sanskrit": "मुक्तानां परमा गतिः",
+      "english": "Muktaanaam paramaa gatih — The ultimate destination of the liberated; the final refuge of the free.",
+      "transliteration": "Muktaanaam paramaa gatih"
+    },
+    {
+      "id": "vsn-13",
+      "number": 13,
+      "sanskrit": "अव्ययः",
+      "english": "Avyayah — The imperishable one; He who never diminishes or decays.",
+      "transliteration": "Avyayah"
+    },
+    {
+      "id": "vsn-14",
+      "number": 14,
+      "sanskrit": "पुरुषः",
+      "english": "Purushah — The supreme being who dwells in the city of the body; the cosmic person.",
+      "transliteration": "Purushah"
+    },
+    {
+      "id": "vsn-15",
+      "number": 15,
+      "sanskrit": "साक्षी",
+      "english": "Saakshee — The eternal witness; He who observes everything without being affected.",
+      "transliteration": "Saakshee"
+    },
+    {
+      "id": "vsn-16",
+      "number": 16,
+      "sanskrit": "क्षेत्रज्ञः",
+      "english": "Kshetragyah — The knower of the field; He who knows all bodies and all fields of activity.",
+      "transliteration": "Kshetragyah"
+    },
+    {
+      "id": "vsn-17",
+      "number": 17,
+      "sanskrit": "अक्षरः",
+      "english": "Aksharah — The indestructible one; He who can never be destroyed or diminished.",
+      "transliteration": "Aksharah"
+    },
+    {
+      "id": "vsn-18",
+      "number": 18,
+      "sanskrit": "योगः",
+      "english": "Yogah — He who is attained through yoga; the supreme goal of spiritual practice.",
+      "transliteration": "Yogah"
+    },
+    {
+      "id": "vsn-19",
+      "number": 19,
+      "sanskrit": "योगविदां नेता",
+      "english": "Yogavidaam netaa — The guide of those who know yoga; the leader of all spiritual practitioners.",
+      "transliteration": "Yogavidaam netaa"
+    },
+    {
+      "id": "vsn-20",
+      "number": 20,
+      "sanskrit": "प्रधानपुरुषेश्वरः",
+      "english": "Pradhaana-purusheshvarah — The lord of both primordial nature and the cosmic being; master of matter and spirit.",
+      "transliteration": "Pradhaana-purusheshvarah"
+    }
+  ]
+}

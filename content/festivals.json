@@ -1,0 +1,25 @@
+{
+  "festivals": [
+    { "date": "2026-01-14", "name": "Makar Sankranti", "nameHi": "मकर संक्रांति", "icon": "☀️", "contentLinks": [] },
+    { "date": "2026-01-26", "name": "Vasant Panchami", "nameHi": "वसंत पंचमी", "icon": "🌸", "contentLinks": [] },
+    { "date": "2026-02-26", "name": "Maha Shivaratri", "nameHi": "महा शिवरात्रि", "icon": "🔱", "contentLinks": [{ "type": "verse", "id": "shiv-tandav", "label": "Read Shiv Tandav Stotram" }] },
+    { "date": "2026-03-14", "name": "Holi", "nameHi": "होली", "icon": "🎨", "contentLinks": [] },
+    { "date": "2026-03-25", "name": "Ugadi / Gudi Padwa", "nameHi": "उगादि / गुड़ी पड़वा", "icon": "🏳️", "contentLinks": [] },
+    { "date": "2026-04-02", "name": "Ram Navami Eve", "nameHi": "राम नवमी पूर्व संध्या", "icon": "🙏", "contentLinks": [{ "type": "verse", "id": "sunderkand", "label": "Read Sunderkand" }] },
+    { "date": "2026-04-06", "name": "Ram Navami", "nameHi": "राम नवमी", "icon": "🏹", "contentLinks": [{ "type": "audio", "id": "ramayan-bal-kand-part-1", "label": "Listen to Ramayan" }] },
+    { "date": "2026-04-12", "name": "Hanuman Jayanti", "nameHi": "हनुमान जयंती", "icon": "🙏", "contentLinks": [{ "type": "verse", "id": "hanuman-chalisa", "label": "Read Hanuman Chalisa" }] },
+    { "date": "2026-05-12", "name": "Buddha Purnima", "nameHi": "बुद्ध पूर्णिमा", "icon": "🪷", "contentLinks": [] },
+    { "date": "2026-06-24", "name": "Rath Yatra", "nameHi": "रथ यात्रा", "icon": "🛕", "contentLinks": [] },
+    { "date": "2026-07-07", "name": "Guru Purnima", "nameHi": "गुरु पूर्णिमा", "icon": "🙏", "contentLinks": [{ "type": "verse", "id": "gita-ch01", "label": "Read Bhagavad Gita" }] },
+    { "date": "2026-08-03", "name": "Nag Panchami", "nameHi": "नाग पंचमी", "icon": "🐍", "contentLinks": [] },
+    { "date": "2026-08-09", "name": "Raksha Bandhan", "nameHi": "रक्षा बंधन", "icon": "🪢", "contentLinks": [] },
+    { "date": "2026-08-16", "name": "Janmashtami", "nameHi": "जन्माष्टमी", "icon": "🪈", "contentLinks": [{ "type": "verse", "id": "gita-ch01", "label": "Read Bhagavad Gita" }] },
+    { "date": "2026-09-03", "name": "Ganesh Chaturthi", "nameHi": "गणेश चतुर्थी", "icon": "🐘", "contentLinks": [] },
+    { "date": "2026-10-01", "name": "Navratri Begins", "nameHi": "नवरात्रि", "icon": "🔱", "contentLinks": [{ "type": "audio", "id": "jai-ambe-gauri-aarti", "label": "Jai Ambe Gauri Aarti" }] },
+    { "date": "2026-10-10", "name": "Dussehra", "nameHi": "दशहरा", "icon": "🏹", "contentLinks": [{ "type": "audio", "id": "ramayan-sundar-kand-part-1", "label": "Listen to Sundar Kand" }] },
+    { "date": "2026-10-31", "name": "Diwali", "nameHi": "दीवाली", "icon": "🪔", "contentLinks": [{ "type": "audio", "id": "om-jai-laxmi-mata-aarti", "label": "Lakshmi Aarti" }] },
+    { "date": "2026-11-01", "name": "Govardhan Puja", "nameHi": "गोवर्धन पूजा", "icon": "⛰️", "contentLinks": [] },
+    { "date": "2026-11-02", "name": "Bhai Dooj", "nameHi": "भाई दूज", "icon": "🤝", "contentLinks": [] },
+    { "date": "2026-12-25", "name": "Tulsi Vivah", "nameHi": "तुलसी विवाह", "icon": "🌿", "contentLinks": [] }
+  ]
+}
