@@ -225,7 +225,7 @@ export async function getStreak(): Promise<number> {
   for (let i = 0; i < 365; i++) {
     const d = new Date(today);
     d.setDate(today.getDate() - i);
-    const dateStr = d.toISOString().slice(0, 10); // YYYY-MM-DD
+    const dateStr = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 
     if (completedDates.has(dateStr)) {
       streak++;

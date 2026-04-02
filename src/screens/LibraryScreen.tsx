@@ -8,8 +8,10 @@ import {
 } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import Header from '../components/Header';
+import MiniPlayer from '../components/MiniPlayer';
 import { colors } from '../theme/colors';
 import { RootStackParamList } from '../navigation/RootNavigator';
 
@@ -33,11 +35,9 @@ interface Category {
 
 const CATEGORIES: Category[] = [
   { id: 'ramayan', title: 'Ramayan', titleHi: 'रामायण', icon: '📖', subtitle: 'Ramcharitmanas by Tulsidas' },
-  { id: 'mahabharat', title: 'Mahabharat', titleHi: 'महाभारत', icon: '⚔️', subtitle: 'The Great Indian Epic' },
   { id: 'gita', title: 'Bhagavad Gita', titleHi: 'भगवद् गीता', icon: '🙏', subtitle: '18 Chapters • 700 Verses' },
   { id: 'chalisa', title: 'Chalisa', titleHi: 'चालीसा', icon: '📿', subtitle: 'Hanuman Chalisa & more' },
   { id: 'aarti', title: 'Aarti', titleHi: 'आरती', icon: '🔥', subtitle: 'Devotional Praise Songs' },
-  { id: 'mantras', title: 'Mantras', titleHi: 'मंत्र', icon: '🕉️', subtitle: 'Sacred Chants & Shlokas' },
 ];
 
 // ---------------------------------------------------------------------------
@@ -46,6 +46,7 @@ const CATEGORIES: Category[] = [
 
 export default function LibraryScreen() {
   const navigation = useNavigation<LibraryNavigationProp>();
+  const insets = useSafeAreaInsets();
 
   const handleCategoryPress = useCallback(
     (category: Category) => {
@@ -64,7 +65,7 @@ export default function LibraryScreen() {
   );
 
   return (
-    <View style={styles.screen}>
+    <View style={[styles.screen, { paddingTop: insets.top }]}>
       <Header />
       <ScrollView
         style={styles.scrollView}
@@ -90,6 +91,7 @@ export default function LibraryScreen() {
           </TouchableOpacity>
         ))}
       </ScrollView>
+      <MiniPlayer />
     </View>
   );
 }
@@ -102,7 +104,6 @@ const styles = StyleSheet.create({
   screen: {
     flex: 1,
     backgroundColor: colors.background,
-    paddingTop: 44,
   },
   scrollView: {
     flex: 1,

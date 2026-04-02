@@ -2,15 +2,22 @@ import React, { useCallback, useEffect, useState } from 'react';
 import {
   ScrollView,
   StyleSheet,
+  Switch,
   Text,
   TextInput,
   TouchableOpacity,
   View,
 } from 'react-native';
 
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Header from '../components/Header';
 import { colors } from '../theme/colors';
 import { getPreference, setPreference } from '../db/database';
+import {
+  requestPermissions,
+  scheduleDailyReminder,
+  cancelReminder,
+} from '../utils/notifications';
 
 // ---------------------------------------------------------------------------
 // Data
@@ -20,22 +27,38 @@ const LANGUAGES = ['English', 'Hindi', 'Sanskrit', 'Tamil', 'Telugu'] as const;
 
 type Language = (typeof LANGUAGES)[number];
 
+const FONT_SIZES = ['small', 'medium', 'large'] as const;
+type FontSize = (typeof FONT_SIZES)[number];
+
+const FONT_SIZE_LABELS: Record<FontSize, { label: string; size: number }> = {
+  small: { label: 'A', size: 14 },
+  medium: { label: 'A', size: 18 },
+  large: { label: 'A', size: 24 },
+};
+
 // ---------------------------------------------------------------------------
 // Screen
 // ---------------------------------------------------------------------------
 
 export default function SettingsScreen() {
+  const insets = useSafeAreaInsets();
   const [userName, setUserName] = useState<string>('');
   const [selectedLanguage, setSelectedLanguage] = useState<Language>('English');
+  const [fontSize, setFontSize] = useState<FontSize>('medium');
+  const [morningReminder, setMorningReminder] = useState(false);
+  const [eveningReminder, setEveningReminder] = useState(false);
 
   // Load preferences on mount
   useEffect(() => {
     let cancelled = false;
 
     async function loadPreferences() {
-      const [name, lang] = await Promise.all([
+      const [name, lang, fs, morning, evening] = await Promise.all([
         getPreference('userName'),
         getPreference('language'),
+        getPreference('fontSize'),
+        getPreference('morningReminder'),
+        getPreference('eveningReminder'),
       ]);
 
       if (!cancelled) {
@@ -44,6 +67,15 @@ export default function SettingsScreen() {
         }
         if (lang !== null && LANGUAGES.includes(lang as Language)) {
           setSelectedLanguage(lang as Language);
+        }
+        if (fs !== null && FONT_SIZES.includes(fs as FontSize)) {
+          setFontSize(fs as FontSize);
+        }
+        if (morning === 'true') {
+          setMorningReminder(true);
+        }
+        if (evening === 'true') {
+          setEveningReminder(true);
         }
       }
     }
@@ -70,8 +102,45 @@ export default function SettingsScreen() {
     });
   }, []);
 
+  const handleFontSizeSelect = useCallback((size: FontSize) => {
+    setFontSize(size);
+    setPreference('fontSize', size).catch(() => {});
+  }, []);
+
+  const handleMorningToggle = useCallback(async (value: boolean) => {
+    setMorningReminder(value);
+    setPreference('morningReminder', String(value)).catch(() => {});
+    if (value) {
+      const granted = await requestPermissions();
+      if (granted) {
+        await scheduleDailyReminder(6, 0, 'Morning Sadhana', 'Begin your day with devotion', 'morning-sadhana');
+      } else {
+        setMorningReminder(false);
+        setPreference('morningReminder', 'false').catch(() => {});
+      }
+    } else {
+      await cancelReminder('morning-sadhana');
+    }
+  }, []);
+
+  const handleEveningToggle = useCallback(async (value: boolean) => {
+    setEveningReminder(value);
+    setPreference('eveningReminder', String(value)).catch(() => {});
+    if (value) {
+      const granted = await requestPermissions();
+      if (granted) {
+        await scheduleDailyReminder(18, 30, 'Evening Aarti', 'Time for evening prayers', 'evening-aarti');
+      } else {
+        setEveningReminder(false);
+        setPreference('eveningReminder', 'false').catch(() => {});
+      }
+    } else {
+      await cancelReminder('evening-aarti');
+    }
+  }, []);
+
   return (
-    <View style={styles.screen}>
+    <View style={[styles.screen, { paddingTop: insets.top }]}>
       <Header showSearch={false} />
       <ScrollView
         style={styles.scrollView}
@@ -90,6 +159,36 @@ export default function SettingsScreen() {
           placeholder="Enter your name"
           placeholderTextColor={colors.textSecondary}
         />
+
+        {/* Font Size section */}
+        <Text style={styles.sectionLabel}>FONT SIZE</Text>
+        <View style={styles.fontSizeRow}>
+          {FONT_SIZES.map((size) => {
+            const isActive = size === fontSize;
+            const { label, size: textSize } = FONT_SIZE_LABELS[size];
+            return (
+              <TouchableOpacity
+                key={size}
+                style={[styles.fontSizePill, isActive && styles.fontSizePillActive]}
+                onPress={() => handleFontSizeSelect(size)}
+                activeOpacity={0.7}
+              >
+                <Text
+                  style={[
+                    styles.fontSizePillText,
+                    { fontSize: textSize },
+                    isActive && styles.fontSizePillTextActive,
+                  ]}
+                >
+                  {label}
+                </Text>
+                <Text style={[styles.fontSizePillLabel, isActive && styles.fontSizePillLabelActive]}>
+                  {size.charAt(0).toUpperCase() + size.slice(1)}
+                </Text>
+              </TouchableOpacity>
+            );
+          })}
+        </View>
 
         {/* Language section */}
         <Text style={styles.sectionLabel}>LANGUAGE</Text>
@@ -112,10 +211,35 @@ export default function SettingsScreen() {
           );
         })}
 
+        {/* Daily Reminders section */}
+        <Text style={styles.sectionLabel}>DAILY REMINDERS</Text>
+        <View style={styles.reminderRow}>
+          <View style={styles.reminderInfo}>
+            <Text style={styles.reminderTitle}>Morning Sadhana (6:00 AM)</Text>
+          </View>
+          <Switch
+            value={morningReminder}
+            onValueChange={handleMorningToggle}
+            trackColor={{ false: colors.surface, true: colors.primary }}
+            thumbColor={colors.textPrimary}
+          />
+        </View>
+        <View style={styles.reminderRow}>
+          <View style={styles.reminderInfo}>
+            <Text style={styles.reminderTitle}>Evening Aarti (6:30 PM)</Text>
+          </View>
+          <Switch
+            value={eveningReminder}
+            onValueChange={handleEveningToggle}
+            trackColor={{ false: colors.surface, true: colors.primary }}
+            thumbColor={colors.textPrimary}
+          />
+        </View>
+
         {/* About section */}
         <Text style={styles.sectionLabel}>ABOUT</Text>
         <View style={styles.aboutCard}>
-          <Text style={styles.aboutTitle}>SanatanApp v1.0</Text>
+          <Text style={styles.aboutTitle}>SanatanApp v1.1</Text>
           <Text style={styles.aboutDescription}>
             A devotional companion bringing the timeless wisdom of Sanatan Dharma to your fingertips. Explore sacred texts, listen to devotional music, and deepen your spiritual practice every day.
           </Text>
@@ -133,7 +257,6 @@ const styles = StyleSheet.create({
   screen: {
     flex: 1,
     backgroundColor: colors.background,
-    paddingTop: 44,
   },
   scrollView: {
     flex: 1,
@@ -194,6 +317,56 @@ const styles = StyleSheet.create({
     color: colors.primary,
     fontSize: 16,
     fontWeight: 'bold',
+  },
+  fontSizeRow: {
+    flexDirection: 'row',
+    gap: 12,
+    marginBottom: 24,
+  },
+  fontSizePill: {
+    flex: 1,
+    backgroundColor: colors.card,
+    borderRadius: 12,
+    padding: 14,
+    borderWidth: 1,
+    borderColor: colors.border,
+    alignItems: 'center',
+  },
+  fontSizePillActive: {
+    borderColor: colors.primary,
+  },
+  fontSizePillText: {
+    color: colors.textPrimary,
+    fontWeight: 'bold',
+  },
+  fontSizePillTextActive: {
+    color: colors.primary,
+  },
+  fontSizePillLabel: {
+    color: colors.textSecondary,
+    fontSize: 11,
+    marginTop: 4,
+  },
+  fontSizePillLabelActive: {
+    color: colors.primary,
+  },
+  reminderRow: {
+    backgroundColor: colors.card,
+    borderRadius: 12,
+    padding: 14,
+    borderWidth: 1,
+    borderColor: colors.border,
+    marginBottom: 8,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  reminderInfo: {
+    flex: 1,
+  },
+  reminderTitle: {
+    color: colors.textPrimary,
+    fontSize: 15,
   },
   aboutCard: {
     backgroundColor: colors.card,

@@ -1,14 +1,19 @@
-import React, { useCallback, useMemo } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   View,
   Text,
   TouchableOpacity,
   StyleSheet,
   FlatList,
+  ActivityIndicator,
+  LayoutChangeEvent,
+  GestureResponderEvent,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useAudio } from '../context/AudioContext';
 import { colors } from '../theme/colors';
+import { isFavorite, addFavorite, removeFavorite } from '../db/database';
 import type { Track } from '../context/AudioContext';
 
 // ---------------------------------------------------------------------------
@@ -43,25 +48,105 @@ const QueueItem = React.memo(function QueueItem({ track }: { track: Track }) {
 });
 
 // ---------------------------------------------------------------------------
+// Pill button used by sleep timer & playback speed rows
+// ---------------------------------------------------------------------------
+
+function Pill({
+  label,
+  active,
+  onPress,
+}: {
+  label: string;
+  active: boolean;
+  onPress: () => void;
+}) {
+  return (
+    <TouchableOpacity
+      style={[styles.pill, active && styles.pillActive]}
+      onPress={onPress}
+      activeOpacity={0.7}
+    >
+      <Text style={[styles.pillText, active && styles.pillTextActive]}>
+        {label}
+      </Text>
+    </TouchableOpacity>
+  );
+}
+
+// ---------------------------------------------------------------------------
 // Screen
 // ---------------------------------------------------------------------------
 
 export default function AudioPlayerScreen() {
+  const insets = useSafeAreaInsets();
   const {
     currentTrack,
     isPlaying,
     positionMs,
     durationMs,
     queue,
+    shuffleEnabled,
+    repeatMode,
+    sleepTimerMs,
+    playbackRate,
+    isBuffering,
     togglePlayPause,
     playNext,
     playPrevious,
+    toggleShuffle,
+    cycleRepeatMode,
+    setSleepTimer,
+    setPlaybackRate,
+    seekTo,
   } = useAudio();
+
+  // Track progress bar width for seek calculation
+  const progressBarWidth = useRef(0);
+  const [barLayoutReady, setBarLayoutReady] = useState(false);
+
+  const handleProgressBarLayout = useCallback((e: LayoutChangeEvent) => {
+    progressBarWidth.current = e.nativeEvent.layout.width;
+    setBarLayoutReady(true);
+  }, []);
+
+  const handleSeek = useCallback(
+    (e: GestureResponderEvent) => {
+      if (!barLayoutReady || durationMs <= 0) return;
+      const locationX = e.nativeEvent.locationX;
+      const ratio = Math.max(0, Math.min(1, locationX / progressBarWidth.current));
+      const targetMs = ratio * durationMs;
+      seekTo(targetMs);
+    },
+    [barLayoutReady, durationMs, seekTo],
+  );
+
+  // ---- Favorite state ----
+  const [isFav, setIsFav] = useState(false);
+
+  useEffect(() => {
+    if (!currentTrack) return;
+    let cancelled = false;
+    isFavorite('audio', currentTrack.id).then((fav) => {
+      if (!cancelled) setIsFav(fav);
+    });
+    return () => { cancelled = true; };
+  }, [currentTrack?.id]);
+
+  const handleToggleFavorite = useCallback(async () => {
+    if (!currentTrack) return;
+    if (isFav) {
+      await removeFavorite('audio', currentTrack.id);
+      setIsFav(false);
+    } else {
+      await addFavorite('audio', currentTrack.id);
+      setIsFav(true);
+    }
+  }, [currentTrack, isFav]);
 
   // ---- Empty state ----
   if (!currentTrack) {
     return (
-      <View style={[styles.screen, styles.empty]}>
+      <View style={[styles.screen, styles.empty, { paddingTop: insets.top }]}>
         <Text style={styles.emptyEmoji}>🎵</Text>
         <Text style={styles.emptyTitle}>No track playing</Text>
         <Text style={styles.emptySubtitle}>
@@ -76,22 +161,23 @@ export default function AudioPlayerScreen() {
     durationMs > 0 ? (positionMs / durationMs) * 100 : 0;
 
   // ---- Up Next queue slice (items after current track) ----
-  // useMemo so the array reference is stable when queue/currentTrack haven't changed,
-  // preventing FlatList from doing unnecessary diff work on every positionMs tick.
   const upNextTracks = useMemo<Track[]>(() => {
     const idx = queue.findIndex((t) => t.id === currentTrack.id);
     return idx >= 0 ? queue.slice(idx + 1) : [];
   }, [queue, currentTrack.id]);
 
-  // Stable renderItem — avoids re-mounting all QueueItem cells on every render.
   const renderQueueItem = useCallback(
     ({ item }: { item: Track }) => <QueueItem track={item} />,
     [],
   );
 
+  // ---- Sleep timer options ----
+  const sleepOptions = [5, 15, 30, 60] as const;
+  const speedOptions = [0.5, 0.75, 1, 1.25, 1.5, 2] as const;
+
   return (
     <FlatList
-      style={styles.screen}
+      style={[styles.screen, { paddingTop: insets.top }]}
       contentContainerStyle={styles.scrollContent}
       data={upNextTracks}
       keyExtractor={(item) => item.id}
@@ -103,8 +189,8 @@ export default function AudioPlayerScreen() {
               <Text style={styles.coverArtEmoji}>📖</Text>
             </View>
             {/* Heart icon overlay */}
-            <TouchableOpacity style={styles.heartOverlay} activeOpacity={0.7}>
-              <Ionicons name="heart-outline" size={24} color={colors.textSecondary} />
+            <TouchableOpacity style={styles.heartOverlay} activeOpacity={0.7} onPress={handleToggleFavorite}>
+              <Ionicons name={isFav ? 'heart' : 'heart-outline'} size={24} color={isFav ? colors.primary : colors.textSecondary} />
             </TouchableOpacity>
           </View>
 
@@ -116,16 +202,22 @@ export default function AudioPlayerScreen() {
             {currentTrack.category.toUpperCase()} {'\u2022'} KATHA
           </Text>
 
-          {/* Progress bar */}
+          {/* Progress bar (seekable) */}
           <View style={styles.progressContainer}>
-            <View style={styles.progressBarBg}>
-              <View
-                style={[
-                  styles.progressBarFill,
-                  { width: `${progressPercent}%` },
-                ]}
-              />
-            </View>
+            <TouchableOpacity
+              activeOpacity={1}
+              onPress={handleSeek}
+              onLayout={handleProgressBarLayout}
+            >
+              <View style={styles.progressBarBg}>
+                <View
+                  style={[
+                    styles.progressBarFill,
+                    { width: `${progressPercent}%` },
+                  ]}
+                />
+              </View>
+            </TouchableOpacity>
             <View style={styles.timeRow}>
               <Text style={styles.timeText}>{formatTime(positionMs)}</Text>
               <Text style={styles.timeText}>{formatTime(durationMs)}</Text>
@@ -134,33 +226,93 @@ export default function AudioPlayerScreen() {
 
           {/* Controls */}
           <View style={styles.controls}>
-            <TouchableOpacity activeOpacity={0.7}>
-              <Ionicons name="shuffle" size={24} color={colors.textSecondary} />
+            {/* Shuffle */}
+            <TouchableOpacity onPress={toggleShuffle} activeOpacity={0.7}>
+              <Ionicons
+                name="shuffle"
+                size={24}
+                color={shuffleEnabled ? colors.primary : colors.textSecondary}
+              />
             </TouchableOpacity>
 
             <TouchableOpacity onPress={playPrevious} activeOpacity={0.7}>
               <Ionicons name="play-skip-back" size={28} color={colors.textPrimary} />
             </TouchableOpacity>
 
+            {/* Play / Pause / Buffering */}
             <TouchableOpacity
               style={styles.playPauseButton}
               onPress={togglePlayPause}
               activeOpacity={0.8}
             >
-              <Ionicons
-                name={isPlaying ? 'pause' : 'play'}
-                size={32}
-                color={colors.textPrimary}
-              />
+              {isBuffering ? (
+                <ActivityIndicator size="large" color={colors.textPrimary} />
+              ) : (
+                <Ionicons
+                  name={isPlaying ? 'pause' : 'play'}
+                  size={32}
+                  color={colors.textPrimary}
+                />
+              )}
             </TouchableOpacity>
 
             <TouchableOpacity onPress={playNext} activeOpacity={0.7}>
               <Ionicons name="play-skip-forward" size={28} color={colors.textPrimary} />
             </TouchableOpacity>
 
-            <TouchableOpacity activeOpacity={0.7}>
-              <Ionicons name="repeat" size={24} color={colors.textSecondary} />
+            {/* Repeat */}
+            <TouchableOpacity onPress={cycleRepeatMode} activeOpacity={0.7}>
+              <View>
+                <Ionicons
+                  name="repeat"
+                  size={24}
+                  color={repeatMode !== 'off' ? colors.primary : colors.textSecondary}
+                />
+                {repeatMode === 'one' && (
+                  <Text style={styles.repeatOneLabel}>1</Text>
+                )}
+              </View>
             </TouchableOpacity>
+          </View>
+
+          {/* Sleep Timer row */}
+          <View style={styles.extraRow}>
+            <Text style={styles.extraRowLabel}>
+              Sleep Timer
+              {sleepTimerMs != null && sleepTimerMs > 0
+                ? `  (${formatTime(sleepTimerMs)} left)`
+                : ''}
+            </Text>
+            <View style={styles.pillRow}>
+              {sleepOptions.map((m) => (
+                <Pill
+                  key={m}
+                  label={`${m}m`}
+                  active={false}
+                  onPress={() => setSleepTimer(m)}
+                />
+              ))}
+              <Pill
+                label="Cancel"
+                active={sleepTimerMs != null}
+                onPress={() => setSleepTimer(null)}
+              />
+            </View>
+          </View>
+
+          {/* Playback Speed row */}
+          <View style={styles.extraRow}>
+            <Text style={styles.extraRowLabel}>Playback Speed</Text>
+            <View style={styles.pillRow}>
+              {speedOptions.map((r) => (
+                <Pill
+                  key={r}
+                  label={`${r}x`}
+                  active={playbackRate === r}
+                  onPress={() => setPlaybackRate(r)}
+                />
+              ))}
+            </View>
           </View>
 
           {/* Up Next heading — only shown if there are items */}
@@ -183,7 +335,6 @@ const styles = StyleSheet.create({
   screen: {
     flex: 1,
     backgroundColor: colors.background,
-    paddingTop: 60,
     paddingHorizontal: 20,
   },
   scrollContent: {
@@ -290,6 +441,49 @@ const styles = StyleSheet.create({
     backgroundColor: colors.primary,
     alignItems: 'center',
     justifyContent: 'center',
+  },
+
+  // Repeat "1" badge
+  repeatOneLabel: {
+    position: 'absolute',
+    top: -4,
+    right: -6,
+    fontSize: 10,
+    fontWeight: 'bold',
+    color: colors.primary,
+  },
+
+  // Extra rows (sleep timer, playback speed)
+  extraRow: {
+    marginTop: 24,
+  },
+  extraRowLabel: {
+    fontSize: 13,
+    fontWeight: '600',
+    color: colors.textSecondary,
+    marginBottom: 8,
+  },
+  pillRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 8,
+  },
+  pill: {
+    paddingHorizontal: 14,
+    paddingVertical: 6,
+    borderRadius: 16,
+    backgroundColor: colors.surface,
+  },
+  pillActive: {
+    backgroundColor: colors.primary,
+  },
+  pillText: {
+    fontSize: 13,
+    color: colors.textSecondary,
+  },
+  pillTextActive: {
+    color: colors.textPrimary,
+    fontWeight: '600',
   },
 
   // Up Next

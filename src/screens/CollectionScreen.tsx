@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   FlatList,
   StyleSheet,
@@ -7,12 +7,14 @@ import {
 } from 'react-native';
 import { RouteProp, useNavigation, useRoute } from '@react-navigation/native';
 import { Ionicons } from '@expo/vector-icons';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import HeroImage from '../components/HeroImage';
 import FilterTabs from '../components/FilterTabs';
 import ContentListItem from '../components/ContentListItem';
+import MiniPlayer from '../components/MiniPlayer';
 import { useAudio, Track } from '../context/AudioContext';
-import { isFavorite, addFavorite, removeFavorite } from '../db/database';
+import { isFavorite, addFavorite, removeFavorite, getRecentProgress } from '../db/database';
 import { colors } from '../theme/colors';
 import { RootStackParamList } from '../navigation/RootNavigator';
 import audioData from '../../content/audio-sources.json';
@@ -33,16 +35,19 @@ const CONTENT_TYPE = 'audio';
 export default function CollectionScreen() {
   const route = useRoute<CollectionRouteProp>();
   const navigation = useNavigation();
+  const insets = useSafeAreaInsets();
   const { playTrack } = useAudio();
 
   const { category, title } = route.params;
 
   const [activeTab, setActiveTab] = useState<string>('All');
   const [favorites, setFavorites] = useState<Set<string>>(new Set());
+  const [recentIds, setRecentIds] = useState<Set<string>>(new Set());
 
-  // Filter all audio sources by the route category
-  const categoryItems: Track[] = (audioData.sources as Track[]).filter(
-    (item) => item.category === category,
+  // Filter all audio sources by the route category (memoized to prevent FlatList thrashing)
+  const categoryItems = useMemo<Track[]>(
+    () => (audioData.sources as Track[]).filter((item) => item.category === category),
+    [category],
   );
 
   // ---------------------------------------------------------------------------
@@ -52,39 +57,46 @@ export default function CollectionScreen() {
   useEffect(() => {
     let cancelled = false;
 
-    async function loadFavorites() {
-      const results = await Promise.all(
-        categoryItems.map((item) => isFavorite(CONTENT_TYPE, item.id)),
-      );
+    async function loadData() {
+      const [favResults, recentRows] = await Promise.all([
+        Promise.all(categoryItems.map((item) => isFavorite(CONTENT_TYPE, item.id))),
+        getRecentProgress(),
+      ]);
 
       if (!cancelled) {
         const favSet = new Set<string>();
         categoryItems.forEach((item, idx) => {
-          if (results[idx]) {
+          if (favResults[idx]) {
             favSet.add(item.id);
           }
         });
         setFavorites(favSet);
+        setRecentIds(new Set(recentRows.map((r) => r.content_id)));
       }
     }
 
-    loadFavorites().catch(() => {
+    loadData().catch(() => {
       // Best-effort — ignore DB errors on mount
     });
 
     return () => {
       cancelled = true;
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [category]);
+  }, [category, categoryItems]);
 
   // ---------------------------------------------------------------------------
   // Filtered list
   // ---------------------------------------------------------------------------
 
-  const filteredItems: Track[] = activeTab === 'Favorites'
-    ? categoryItems.filter((item) => favorites.has(item.id))
-    : categoryItems;
+  const filteredItems: Track[] = useMemo(() => {
+    if (activeTab === 'Favorites') {
+      return categoryItems.filter((item) => favorites.has(item.id));
+    }
+    if (activeTab === 'Recent') {
+      return categoryItems.filter((item) => recentIds.has(item.id));
+    }
+    return categoryItems;
+  }, [activeTab, categoryItems, favorites, recentIds]);
 
   // ---------------------------------------------------------------------------
   // Handlers
@@ -153,7 +165,7 @@ export default function CollectionScreen() {
   // ---------------------------------------------------------------------------
 
   return (
-    <View style={styles.screen}>
+    <View style={[styles.screen, { paddingTop: insets.top }]}>
       {/* Back button */}
       <TouchableOpacity
         style={styles.backButton}
@@ -183,6 +195,7 @@ export default function CollectionScreen() {
           </>
         }
       />
+      <MiniPlayer />
     </View>
   );
 }
@@ -195,7 +208,6 @@ const styles = StyleSheet.create({
   screen: {
     flex: 1,
     backgroundColor: colors.background,
-    paddingTop: 44,
   },
   backButton: {
     position: 'absolute',

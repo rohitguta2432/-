@@ -16,7 +16,8 @@ const TASKS: Task[] = [
 ];
 
 function getTodayString(): string {
-  return new Date().toISOString().slice(0, 10);
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 }
 
 export default function SadhanaTracker() {
@@ -32,6 +33,8 @@ export default function SadhanaTracker() {
         setCompletedTasks(tasks);
         setStreak(s);
       }
+    }).catch(() => {
+      // DB may not be initialised yet — ignore
     });
     return () => {
       active = false;
@@ -40,10 +43,14 @@ export default function SadhanaTracker() {
 
   const handleToggle = useCallback(
     async (taskId: string) => {
-      const updated = await toggleSadhanaTask(today, taskId);
-      setCompletedTasks(updated);
-      const s = await getStreak();
-      setStreak(s);
+      try {
+        const updated = await toggleSadhanaTask(today, taskId);
+        setCompletedTasks(updated);
+        const s = await getStreak();
+        setStreak(s);
+      } catch {
+        // Best-effort — ignore DB errors
+      }
     },
     [today],
   );

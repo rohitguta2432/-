@@ -1,5 +1,6 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import {
+  Alert,
   ScrollView,
   View,
   Text,
@@ -7,12 +8,14 @@ import {
   StyleSheet,
 } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 
 import Header from '../components/Header';
 import CategoryCard from '../components/CategoryCard';
 import QuoteCard from '../components/QuoteCard';
 import SadhanaTracker from '../components/SadhanaTracker';
+import MiniPlayer from '../components/MiniPlayer';
 import { getPreference } from '../db/database';
 import { colors } from '../theme/colors';
 import { RootStackParamList } from '../navigation/RootNavigator';
@@ -24,6 +27,7 @@ const quotes = quotesData.quotes;
 
 export default function HomeScreen() {
   const navigation = useNavigation<HomeScreenNavProp>();
+  const insets = useSafeAreaInsets();
   const [userName, setUserName] = useState<string>('Devotee');
 
   useEffect(() => {
@@ -41,9 +45,13 @@ export default function HomeScreen() {
   const todayIndex = new Date().getDate() % quotes.length;
   const todayQuote = quotes[todayIndex];
 
+  const handleReflect = useCallback(() => {
+    Alert.alert('Reflect on Wisdom', todayQuote.sanskrit + '\n\n' + todayQuote.english);
+  }, [todayQuote]);
+
   return (
-    <View style={styles.screen}>
-      <Header showSearch showMenu={false} />
+    <View style={[styles.screen, { paddingTop: insets.top }]}>
+      <Header showSearch showMenu={false} onSearchPress={() => navigation.navigate('Search' as any)} />
       <ScrollView
         contentContainerStyle={styles.content}
         showsVerticalScrollIndicator={false}
@@ -61,7 +69,7 @@ export default function HomeScreen() {
         {/* Daily Quote */}
         <View style={styles.section}>
           <QuoteCard quote={todayQuote.english} source={todayQuote.source} />
-          <TouchableOpacity style={styles.reflectButton} activeOpacity={0.7}>
+          <TouchableOpacity style={styles.reflectButton} activeOpacity={0.7} onPress={handleReflect}>
             <Text style={styles.reflectButtonText}>Reflect on Wisdom</Text>
           </TouchableOpacity>
         </View>
@@ -70,7 +78,7 @@ export default function HomeScreen() {
         <View style={styles.section}>
           <View style={styles.sectionHeader}>
             <Text style={styles.sectionTitle}>Sacred Library</Text>
-            <TouchableOpacity activeOpacity={0.7}>
+            <TouchableOpacity activeOpacity={0.7} onPress={() => navigation.navigate('HomeTabs' as any, { screen: 'Library' })}>
               <Text style={styles.viewAllText}>View All</Text>
             </TouchableOpacity>
           </View>
@@ -91,13 +99,12 @@ export default function HomeScreen() {
             </View>
             <View style={styles.gridCell}>
               <CategoryCard
-                icon="⚔️"
-                title="Mahabharat"
-                subtitle="18 Parvas • Epic Journey"
+                icon="🙏"
+                title="Bhagavad Gita"
+                subtitle="18 Chapters • 700 Verses"
                 onPress={() =>
-                  navigation.navigate('Collection', {
-                    category: 'mahabharat',
-                    title: 'Mahabharat',
+                  navigation.navigate('VerseReader', {
+                    contentId: 'gita-ch01',
                   })
                 }
               />
@@ -138,6 +145,7 @@ export default function HomeScreen() {
           <SadhanaTracker />
         </View>
       </ScrollView>
+      <MiniPlayer />
     </View>
   );
 }

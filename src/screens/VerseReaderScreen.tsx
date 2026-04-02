@@ -7,6 +7,7 @@ import {
   View,
 } from 'react-native';
 import { RouteProp, useNavigation, useRoute } from '@react-navigation/native';
+import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Ionicons } from '@expo/vector-icons';
 
 import Header from '../components/Header';
@@ -15,6 +16,8 @@ import MiniPlayer from '../components/MiniPlayer';
 import { colors } from '../theme/colors';
 import { RootStackParamList } from '../navigation/RootNavigator';
 import hanumanChalisa from '../../content/texts/hanuman-chalisa.json';
+import gitaChapter01 from '../../content/texts/bhagavad-gita/chapter-01.json';
+import omJaiJagdish from '../../content/texts/aartis/om-jai-jagdish.json';
 
 // ---------------------------------------------------------------------------
 // Content map
@@ -22,6 +25,8 @@ import hanumanChalisa from '../../content/texts/hanuman-chalisa.json';
 
 const CONTENT_MAP: Record<string, any> = {
   'hanuman-chalisa': hanumanChalisa,
+  'gita-ch01': gitaChapter01,
+  'om-jai-jagdish': omJaiJagdish,
 };
 
 // ---------------------------------------------------------------------------
@@ -29,6 +34,7 @@ const CONTENT_MAP: Record<string, any> = {
 // ---------------------------------------------------------------------------
 
 type VerseReaderRouteProp = RouteProp<RootStackParamList, 'VerseReader'>;
+type VerseReaderNavProp = NativeStackNavigationProp<RootStackParamList>;
 
 // ---------------------------------------------------------------------------
 // Screen
@@ -36,12 +42,13 @@ type VerseReaderRouteProp = RouteProp<RootStackParamList, 'VerseReader'>;
 
 export default function VerseReaderScreen() {
   const route = useRoute<VerseReaderRouteProp>();
-  const navigation = useNavigation();
+  const navigation = useNavigation<VerseReaderNavProp>();
 
   const { contentId } = route.params;
   const content = CONTENT_MAP[contentId];
 
   const [showEnglish, setShowEnglish] = useState(true);
+  const [showTransliteration, setShowTransliteration] = useState(false);
 
   const handleGoBack = useCallback(() => {
     navigation.goBack();
@@ -54,7 +61,7 @@ export default function VerseReaderScreen() {
   if (!content) {
     return (
       <View style={styles.screen}>
-        <Header showSearch showMenu />
+        <Header showSearch showMenu onSearchPress={() => navigation.navigate('Search' as any)} />
         <View style={styles.errorContainer}>
           <Text style={styles.errorText}>Content not found.</Text>
         </View>
@@ -68,7 +75,7 @@ export default function VerseReaderScreen() {
 
   return (
     <View style={styles.screen}>
-      <Header showSearch showMenu />
+      <Header showSearch showMenu onSearchPress={() => navigation.navigate('Search' as any)} />
 
       <ScrollView
         showsVerticalScrollIndicator={false}
@@ -114,15 +121,27 @@ export default function VerseReaderScreen() {
               ENGLISH
             </Text>
           </TouchableOpacity>
+
+          <TouchableOpacity
+            style={[styles.pill, showTransliteration ? styles.pillActive : styles.pillInactive]}
+            onPress={() => setShowTransliteration(!showTransliteration)}
+            activeOpacity={0.7}
+          >
+            <Text style={[styles.pillText, showTransliteration ? styles.pillTextActive : styles.pillTextInactive]}>
+              ROMAN
+            </Text>
+          </TouchableOpacity>
         </View>
 
         {/* Verses */}
-        {content.verses.map((verse: { id: string; sanskrit: string; english: string }) => (
+        {content.verses.map((verse: { id: string; sanskrit: string; english: string; transliteration?: string }) => (
           <VerseBlock
             key={verse.id}
             sanskrit={verse.sanskrit}
             english={verse.english}
+            transliteration={verse.transliteration}
             showEnglish={showEnglish}
+            showTransliteration={showTransliteration}
           />
         ))}
       </ScrollView>
