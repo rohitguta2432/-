@@ -1,0 +1,14 @@
+{
+  "badges": [
+    { "id": "first-listen", "title": "First Listen", "icon": "🎵", "description": "Listened to your first track" },
+    { "id": "streak-7", "title": "Week Warrior", "icon": "🔥", "description": "7-day sadhana streak" },
+    { "id": "streak-30", "title": "Monthly Devotee", "icon": "⭐", "description": "30-day sadhana streak" },
+    { "id": "verses-50", "title": "Scholar", "icon": "📖", "description": "Read 50 verses" },
+    { "id": "verses-100", "title": "Wisdom Seeker", "icon": "🙏", "description": "Read 100 verses" },
+    { "id": "chalisa-complete", "title": "Chalisa Complete", "icon": "📿", "description": "Read the full Hanuman Chalisa" },
+    { "id": "all-aartis", "title": "Aarti Master", "icon": "🔥", "description": "Listened to all 7 aartis" },
+    { "id": "first-favorite", "title": "Collector", "icon": "❤️", "description": "Added your first favorite" },
+    { "id": "night-owl", "title": "Night Owl", "icon": "🌙", "description": "Listened after 10 PM" },
+    { "id": "early-bird", "title": "Early Bird", "icon": "🌅", "description": "Completed sadhana before 7 AM" }
+  ]
+}

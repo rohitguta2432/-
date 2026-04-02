@@ -12,12 +12,14 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Header from '../components/Header';
 import { colors } from '../theme/colors';
-import { getPreference, setPreference } from '../db/database';
+import { getPreference, setPreference, getAwardedBadges } from '../db/database';
+import type { BadgeRow } from '../db/database';
 import {
   requestPermissions,
   scheduleDailyReminder,
   cancelReminder,
 } from '../utils/notifications';
+import badgeDefinitions from '../../content/badge-definitions.json';
 
 // ---------------------------------------------------------------------------
 // Data
@@ -47,6 +49,7 @@ export default function SettingsScreen() {
   const [fontSize, setFontSize] = useState<FontSize>('medium');
   const [morningReminder, setMorningReminder] = useState(false);
   const [eveningReminder, setEveningReminder] = useState(false);
+  const [awardedBadgeIds, setAwardedBadgeIds] = useState<Set<string>>(new Set());
 
   // Load preferences on mount
   useEffect(() => {
@@ -61,7 +64,12 @@ export default function SettingsScreen() {
         getPreference('eveningReminder'),
       ]);
 
+      // Load awarded badges
+      const badges = await getAwardedBadges();
+      const badgeIdSet = new Set(badges.map((b: BadgeRow) => b.badge_id));
+
       if (!cancelled) {
+        setAwardedBadgeIds(badgeIdSet);
         if (name !== null) {
           setUserName(name);
         }
@@ -236,6 +244,30 @@ export default function SettingsScreen() {
           />
         </View>
 
+        {/* Achievements section */}
+        <Text style={styles.sectionLabel}>ACHIEVEMENTS</Text>
+        <View style={styles.badgeGrid}>
+          {badgeDefinitions.badges.map((badge) => {
+            const earned = awardedBadgeIds.has(badge.id);
+            return (
+              <View
+                key={badge.id}
+                style={[styles.badgeCell, !earned && styles.badgeCellLocked]}
+              >
+                <Text style={[styles.badgeIcon, !earned && styles.badgeIconLocked]}>
+                  {badge.icon}
+                </Text>
+                <Text
+                  style={[styles.badgeTitle, !earned && styles.badgeTitleLocked]}
+                  numberOfLines={1}
+                >
+                  {badge.title}
+                </Text>
+              </View>
+            );
+          })}
+        </View>
+
         {/* About section */}
         <Text style={styles.sectionLabel}>ABOUT</Text>
         <View style={styles.aboutCard}>
@@ -367,6 +399,40 @@ const styles = StyleSheet.create({
   reminderTitle: {
     color: colors.textPrimary,
     fontSize: 15,
+  },
+  badgeGrid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 10,
+    marginBottom: 24,
+  },
+  badgeCell: {
+    width: '30%' as unknown as number,
+    backgroundColor: colors.card,
+    borderRadius: 12,
+    padding: 12,
+    borderWidth: 1,
+    borderColor: colors.border,
+    alignItems: 'center',
+  },
+  badgeCellLocked: {
+    opacity: 0.35,
+  },
+  badgeIcon: {
+    fontSize: 28,
+    marginBottom: 6,
+  },
+  badgeIconLocked: {
+    // greyed-out via parent opacity
+  },
+  badgeTitle: {
+    color: colors.textPrimary,
+    fontSize: 11,
+    fontWeight: '600',
+    textAlign: 'center',
+  },
+  badgeTitleLocked: {
+    color: colors.textSecondary,
   },
   aboutCard: {
     backgroundColor: colors.card,

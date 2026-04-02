@@ -12,12 +12,14 @@ import VerseReaderScreen from '../screens/VerseReaderScreen';
 import AudioPlayerScreen from '../screens/AudioPlayerScreen';
 import SettingsScreen from '../screens/SettingsScreen';
 import SearchScreen from '../screens/SearchScreen';
+import ReadingPlansScreen from '../screens/ReadingPlansScreen';
 
 export type RootStackParamList = {
   HomeTabs: undefined;
   Collection: { category: string; title: string };
   VerseReader: { contentId: string };
   Search: undefined;
+  ReadingPlans: undefined;
 };
 
 const Tab = createBottomTabNavigator();
@@ -70,6 +72,7 @@ export function RootNavigator() {
         <Stack.Screen name="Collection" component={CollectionScreen} />
         <Stack.Screen name="VerseReader" component={VerseReaderScreen} />
         <Stack.Screen name="Search" component={SearchScreen} />
+        <Stack.Screen name="ReadingPlans" component={ReadingPlansScreen} />
       </Stack.Navigator>
     </NavigationContainer>
   );

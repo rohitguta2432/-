@@ -1,0 +1,46 @@
+{
+  "plans": [
+    {
+      "id": "gita-18-days",
+      "title": "Complete Gita in 18 Days",
+      "titleHi": "18 दिनों में गीता पूर्ण करें",
+      "description": "Read one chapter of the Bhagavad Gita each day for 18 days.",
+      "icon": "🙏",
+      "totalDays": 18,
+      "category": "reading",
+      "dailyContentType": "verse-reader",
+      "dailyContentIds": [
+        "gita-ch01", "gita-ch02", "gita-ch03", "gita-ch04", "gita-ch05",
+        "gita-ch06", "gita-ch07", "gita-ch08", "gita-ch09", "gita-ch10",
+        "gita-ch11", "gita-ch12", "gita-ch13", "gita-ch14", "gita-ch15",
+        "gita-ch16", "gita-ch17", "gita-ch18"
+      ]
+    },
+    {
+      "id": "chalisa-40-days",
+      "title": "40-Day Chalisa Siddhi",
+      "titleHi": "40 दिन चालीसा सिद्धि",
+      "description": "Read the Hanuman Chalisa every day for 40 days to complete the traditional Siddhi practice.",
+      "icon": "📿",
+      "totalDays": 40,
+      "category": "reading",
+      "dailyContentType": "verse-reader",
+      "dailyContentIds": ["hanuman-chalisa"]
+    },
+    {
+      "id": "aarti-7-days",
+      "title": "Aarti Week",
+      "titleHi": "आरती सप्ताह",
+      "description": "Listen to a different aarti each day for 7 days. Immerse yourself in devotional music.",
+      "icon": "🔥",
+      "totalDays": 7,
+      "category": "audio",
+      "dailyContentType": "audio",
+      "dailyContentIds": [
+        "jai-ganesh-deva-aarti", "om-jai-jagdish-audio", "jai-shiv-omkara-aarti",
+        "jai-ambe-gauri-aarti", "jai-santoshi-mata-aarti", "hanuman-aarti",
+        "om-jai-laxmi-mata-aarti"
+      ]
+    }
+  ]
+}

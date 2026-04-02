@@ -142,6 +142,7 @@ export default function VerseReaderScreen() {
             transliteration={verse.transliteration}
             showEnglish={showEnglish}
             showTransliteration={showTransliteration}
+            sourceLabel={content.title}
           />
         ))}
       </ScrollView>

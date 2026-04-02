@@ -9,6 +9,7 @@ import React, {
 } from 'react';
 import { Audio, AVPlaybackStatus } from 'expo-av';
 import { saveProgress, getProgress } from '../db/database';
+import { getLocalUri } from '../utils/download-manager';
 
 // ---------------------------------------------------------------------------
 // Types
@@ -36,6 +37,8 @@ export interface AudioState {
   sleepTimerMs: number | null;
   playbackRate: number;
   isBuffering: boolean;
+  loopTarget: number;
+  loopCount: number;
 }
 
 export interface AudioContextType extends AudioState {
@@ -49,6 +52,7 @@ export interface AudioContextType extends AudioState {
   cycleRepeatMode: () => void;
   setSleepTimer: (minutes: number | null) => void;
   setPlaybackRate: (rate: number) => Promise<void>;
+  setLoopTarget: (count: number) => void;
 }
 
 // ---------------------------------------------------------------------------
@@ -79,6 +83,8 @@ export function AudioProvider({ children }: { children: React.ReactNode }) {
     sleepTimerMs: null,
     playbackRate: 1.0,
     isBuffering: false,
+    loopTarget: 0,
+    loopCount: 0,
   });
 
   // Keep a ref to the current state so callbacks always see the latest value
@@ -140,11 +146,31 @@ export function AudioProvider({ children }: { children: React.ReactNode }) {
           saveProgress(track.id, track.category, totalMs, totalMs).catch(() => {});
 
           // Auto-advance
-          const { repeatMode } = stateRef.current;
+          const { repeatMode, loopTarget, loopCount } = stateRef.current;
           if (repeatMode === 'one') {
-            const sound = soundRef.current;
-            if (sound) {
-              sound.setPositionAsync(0).then(() => sound.playAsync()).catch(() => {});
+            if (loopTarget > 0) {
+              const newCount = loopCount + 1;
+              if (newCount >= loopTarget) {
+                // Loop limit reached — pause and reset
+                setState((prev) => ({ ...prev, loopCount: 0, loopTarget: 0 }));
+                const sound = soundRef.current;
+                if (sound) {
+                  sound.setPositionAsync(0).then(() => sound.pauseAsync()).catch(() => {});
+                }
+              } else {
+                // Continue looping
+                setState((prev) => ({ ...prev, loopCount: newCount }));
+                const sound = soundRef.current;
+                if (sound) {
+                  sound.setPositionAsync(0).then(() => sound.playAsync()).catch(() => {});
+                }
+              }
+            } else {
+              // Unlimited repeat-one
+              const sound = soundRef.current;
+              if (sound) {
+                sound.setPositionAsync(0).then(() => sound.playAsync()).catch(() => {});
+              }
             }
           } else {
             playNextRef.current().catch(() => {});
@@ -171,10 +197,14 @@ export function AudioProvider({ children }: { children: React.ReactNode }) {
         staysActiveInBackground: true,
       });
 
+      // Prefer locally downloaded file over remote URL
+      const localUri = await getLocalUri(track.id);
+      const audioUri = localUri ?? track.sourceUrl;
+
       const onStatus = buildStatusCallback(track);
 
       const { sound } = await Audio.Sound.createAsync(
-        { uri: track.sourceUrl },
+        { uri: audioUri },
         { shouldPlay: true },
         onStatus,
       );
@@ -314,6 +344,20 @@ export function AudioProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   // ---------------------------------------------------------------------------
+  // setLoopTarget
+  // ---------------------------------------------------------------------------
+
+  const setLoopTarget = useCallback((count: number) => {
+    setState((prev) => ({
+      ...prev,
+      loopTarget: count,
+      loopCount: 0,
+      // Automatically enable repeat-one when a loop target is set
+      repeatMode: count > 0 ? 'one' : prev.repeatMode,
+    }));
+  }, []);
+
+  // ---------------------------------------------------------------------------
   // setSleepTimer
   // ---------------------------------------------------------------------------
 
@@ -377,6 +421,8 @@ export function AudioProvider({ children }: { children: React.ReactNode }) {
       sleepTimerMs: null,
       playbackRate: 1.0,
       isBuffering: false,
+      loopTarget: 0,
+      loopCount: 0,
     });
   }, [cleanup]);
 
@@ -397,9 +443,10 @@ export function AudioProvider({ children }: { children: React.ReactNode }) {
       cycleRepeatMode,
       setSleepTimer,
       setPlaybackRate,
+      setLoopTarget,
     }),
     [state, playTrack, togglePlayPause, seekTo, playNext, playPrevious, stop,
-     toggleShuffle, cycleRepeatMode, setSleepTimer, setPlaybackRate],
+     toggleShuffle, cycleRepeatMode, setSleepTimer, setPlaybackRate, setLoopTarget],
   );
 
   return (

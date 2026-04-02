@@ -98,6 +98,9 @@ export default function AudioPlayerScreen() {
     setSleepTimer,
     setPlaybackRate,
     seekTo,
+    loopTarget,
+    loopCount,
+    setLoopTarget,
   } = useAudio();
 
   // Track progress bar width for seek calculation
@@ -174,6 +177,7 @@ export default function AudioPlayerScreen() {
   // ---- Sleep timer options ----
   const sleepOptions = [5, 15, 30, 60] as const;
   const speedOptions = [0.5, 0.75, 1, 1.25, 1.5, 2] as const;
+  const loopOptions = [0, 3, 7, 11, 21, 108] as const;
 
   return (
     <FlatList
@@ -310,6 +314,24 @@ export default function AudioPlayerScreen() {
                   label={`${r}x`}
                   active={playbackRate === r}
                   onPress={() => setPlaybackRate(r)}
+                />
+              ))}
+            </View>
+          </View>
+
+          {/* Mantra Loop row */}
+          <View style={styles.extraRow}>
+            <Text style={styles.extraRowLabel}>
+              Mantra Loop
+              {loopTarget > 0 ? `  (${loopCount}/${loopTarget})` : ''}
+            </Text>
+            <View style={styles.pillRow}>
+              {loopOptions.map((n) => (
+                <Pill
+                  key={n}
+                  label={n === 0 ? 'Off' : `${n}x`}
+                  active={loopTarget === n}
+                  onPress={() => setLoopTarget(n)}
                 />
               ))}
             </View>

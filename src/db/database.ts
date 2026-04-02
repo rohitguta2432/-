@@ -35,6 +35,27 @@ export async function initDatabase(): Promise<void> {
       date       TEXT PRIMARY KEY,
       tasks_json TEXT NOT NULL DEFAULT '[]'
     );
+
+    CREATE TABLE IF NOT EXISTS user_plans (
+      plan_id        TEXT PRIMARY KEY,
+      enrolled_at    INTEGER NOT NULL,
+      current_day    INTEGER DEFAULT 1,
+      completed_days TEXT NOT NULL DEFAULT '[]',
+      status         TEXT DEFAULT 'active'
+    );
+
+    CREATE TABLE IF NOT EXISTS badges (
+      badge_id    TEXT PRIMARY KEY,
+      awarded_at  INTEGER NOT NULL
+    );
+
+    CREATE TABLE IF NOT EXISTS downloads (
+      track_id    TEXT PRIMARY KEY,
+      file_path   TEXT NOT NULL,
+      size_bytes  INTEGER DEFAULT 0,
+      status      TEXT DEFAULT 'complete',
+      created_at  INTEGER NOT NULL
+    );
   `);
 }
 
@@ -235,4 +256,142 @@ export async function getStreak(): Promise<number> {
   }
 
   return streak;
+}
+
+// ---------------------------------------------------------------------------
+// Reading Plans
+// ---------------------------------------------------------------------------
+
+export interface UserPlanRow {
+  plan_id: string;
+  enrolled_at: number;
+  current_day: number;
+  completed_days: string;
+  status: string;
+}
+
+export async function enrollInPlan(planId: string): Promise<void> {
+  const now = Date.now();
+  await getDb().runAsync(
+    `INSERT OR IGNORE INTO user_plans (plan_id, enrolled_at, current_day, completed_days, status)
+     VALUES (?, ?, 1, '[]', 'active')`,
+    planId,
+    now,
+  );
+}
+
+export async function getUserPlan(planId: string): Promise<UserPlanRow | null> {
+  return getDb().getFirstAsync<UserPlanRow>(
+    'SELECT * FROM user_plans WHERE plan_id = ?',
+    planId,
+  );
+}
+
+export async function getAllUserPlans(): Promise<UserPlanRow[]> {
+  return getDb().getAllAsync<UserPlanRow>(
+    'SELECT * FROM user_plans ORDER BY enrolled_at DESC',
+  );
+}
+
+export async function completePlanDay(planId: string, day: number): Promise<void> {
+  const row = await getUserPlan(planId);
+  if (!row) return;
+  let completed: number[];
+  try { completed = JSON.parse(row.completed_days) as number[]; } catch { completed = []; }
+  if (!completed.includes(day)) completed.push(day);
+  const nextDay = Math.max(...completed, row.current_day) + 1;
+  await getDb().runAsync(
+    'UPDATE user_plans SET completed_days = ?, current_day = ? WHERE plan_id = ?',
+    JSON.stringify(completed), nextDay, planId,
+  );
+}
+
+export async function unenrollPlan(planId: string): Promise<void> {
+  await getDb().runAsync('DELETE FROM user_plans WHERE plan_id = ?', planId);
+}
+
+// ---------------------------------------------------------------------------
+// Badges
+// ---------------------------------------------------------------------------
+
+export interface BadgeRow {
+  badge_id: string;
+  awarded_at: number;
+}
+
+export async function awardBadge(badgeId: string): Promise<void> {
+  const now = Date.now();
+  await getDb().runAsync(
+    'INSERT OR IGNORE INTO badges (badge_id, awarded_at) VALUES (?, ?)',
+    badgeId, now,
+  );
+}
+
+export async function getAwardedBadges(): Promise<BadgeRow[]> {
+  return getDb().getAllAsync<BadgeRow>(
+    'SELECT * FROM badges ORDER BY awarded_at DESC',
+  );
+}
+
+export async function hasBadge(badgeId: string): Promise<boolean> {
+  const row = await getDb().getFirstAsync<{ badge_id: string }>(
+    'SELECT badge_id FROM badges WHERE badge_id = ?',
+    badgeId,
+  );
+  return row !== null;
+}
+
+// ---------------------------------------------------------------------------
+// Downloads
+// ---------------------------------------------------------------------------
+
+export interface DownloadRow {
+  track_id: string;
+  file_path: string;
+  size_bytes: number;
+  status: string;
+  created_at: number;
+}
+
+export async function saveDownload(trackId: string, filePath: string, sizeBytes: number): Promise<void> {
+  const now = Date.now();
+  await getDb().runAsync(
+    `INSERT OR REPLACE INTO downloads (track_id, file_path, size_bytes, status, created_at)
+     VALUES (?, ?, ?, 'complete', ?)`,
+    trackId, filePath, sizeBytes, now,
+  );
+}
+
+export async function getDownload(trackId: string): Promise<DownloadRow | null> {
+  return getDb().getFirstAsync<DownloadRow>(
+    'SELECT * FROM downloads WHERE track_id = ?',
+    trackId,
+  );
+}
+
+export async function getAllDownloads(): Promise<DownloadRow[]> {
+  return getDb().getAllAsync<DownloadRow>(
+    'SELECT * FROM downloads ORDER BY created_at DESC',
+  );
+}
+
+export async function deleteDownloadRecord(trackId: string): Promise<void> {
+  await getDb().runAsync('DELETE FROM downloads WHERE track_id = ?', trackId);
+}
+
+// ---------------------------------------------------------------------------
+// Sadhana for Month (streak calendar)
+// ---------------------------------------------------------------------------
+
+export async function getSadhanaForMonth(year: number, month: number): Promise<Record<string, string[]>> {
+  const prefix = `${year}-${String(month).padStart(2, '0')}`;
+  const rows = await getDb().getAllAsync<{ date: string; tasks_json: string }>(
+    `SELECT date, tasks_json FROM sadhana WHERE date LIKE ? || '%'`,
+    prefix,
+  );
+  const result: Record<string, string[]> = {};
+  for (const r of rows) {
+    try { result[r.date] = JSON.parse(r.tasks_json) as string[]; } catch { result[r.date] = []; }
+  }
+  return result;
 }

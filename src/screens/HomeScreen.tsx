@@ -11,6 +11,7 @@ import { useNavigation } from '@react-navigation/native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 
+import { Ionicons } from '@expo/vector-icons';
 import Header from '../components/Header';
 import CategoryCard from '../components/CategoryCard';
 import QuoteCard from '../components/QuoteCard';
@@ -19,6 +20,7 @@ import MiniPlayer from '../components/MiniPlayer';
 import { getPreference } from '../db/database';
 import { colors } from '../theme/colors';
 import { RootStackParamList } from '../navigation/RootNavigator';
+import PanchangCard from '../components/PanchangCard';
 import quotesData from '../../content/daily-quotes.json';
 
 type HomeScreenNavProp = NativeStackNavigationProp<RootStackParamList>;
@@ -64,6 +66,11 @@ export default function HomeScreen() {
             <Text style={styles.taglineItalic}>Divine Silence</Text>
             {' '}within.
           </Text>
+        </View>
+
+        {/* Panchang */}
+        <View style={styles.section}>
+          <PanchangCard />
         </View>
 
         {/* Daily Quote */}
@@ -144,6 +151,27 @@ export default function HomeScreen() {
         <View style={styles.section}>
           <SadhanaTracker />
         </View>
+
+        {/* Reading Plans */}
+        <View style={styles.section}>
+          <View style={styles.sectionHeader}>
+            <Text style={styles.sectionTitle}>Reading Plans</Text>
+          </View>
+          <TouchableOpacity
+            style={styles.readingPlansCard}
+            onPress={() => navigation.navigate('ReadingPlans' as any)}
+            activeOpacity={0.7}
+          >
+            <View style={styles.readingPlansIcon}>
+              <Text style={{ fontSize: 24 }}>{'📅'}</Text>
+            </View>
+            <View style={styles.readingPlansInfo}>
+              <Text style={styles.readingPlansTitle}>Start a Reading Plan</Text>
+              <Text style={styles.readingPlansSub}>Structured paths for Gita, Chalisa, Aarti and more</Text>
+            </View>
+            <Ionicons name="chevron-forward" size={20} color={colors.textSecondary} />
+          </TouchableOpacity>
+        </View>
       </ScrollView>
       <MiniPlayer />
     </View>
@@ -215,5 +243,36 @@ const styles = StyleSheet.create({
   },
   gridCell: {
     flex: 1,
+  },
+  readingPlansCard: {
+    backgroundColor: colors.card,
+    borderRadius: 16,
+    padding: 16,
+    flexDirection: 'row',
+    alignItems: 'center',
+    borderWidth: 1,
+    borderColor: colors.border,
+  },
+  readingPlansIcon: {
+    width: 48,
+    height: 48,
+    borderRadius: 24,
+    backgroundColor: colors.surface,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: 12,
+  },
+  readingPlansInfo: {
+    flex: 1,
+  },
+  readingPlansTitle: {
+    color: colors.textPrimary,
+    fontSize: 15,
+    fontWeight: '600',
+    marginBottom: 4,
+  },
+  readingPlansSub: {
+    color: colors.textSecondary,
+    fontSize: 12,
   },
 });

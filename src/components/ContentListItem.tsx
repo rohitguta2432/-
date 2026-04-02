@@ -8,8 +8,10 @@ interface ContentListItemProps {
   subtitle: string;
   duration: string;
   isFavorite: boolean;
+  isDownloaded?: boolean;
   onPlay: () => void;
   onToggleFavorite: () => void;
+  onDownload?: () => void;
 }
 
 export default function ContentListItem({
@@ -17,8 +19,10 @@ export default function ContentListItem({
   subtitle,
   duration,
   isFavorite,
+  isDownloaded,
   onPlay,
   onToggleFavorite,
+  onDownload,
 }: ContentListItemProps) {
   return (
     <View style={styles.container}>
@@ -40,6 +44,16 @@ export default function ContentListItem({
           color={isFavorite ? colors.heart : colors.textSecondary}
         />
       </TouchableOpacity>
+
+      {isDownloaded ? (
+        <View style={styles.downloadButton}>
+          <Ionicons name="checkmark-circle" size={20} color="#4CAF50" />
+        </View>
+      ) : onDownload ? (
+        <TouchableOpacity onPress={onDownload} style={styles.downloadButton} activeOpacity={0.7}>
+          <Ionicons name="cloud-download-outline" size={20} color={colors.textSecondary} />
+        </TouchableOpacity>
+      ) : null}
 
       <TouchableOpacity onPress={onPlay} style={styles.playButton} activeOpacity={0.7}>
         <Ionicons name="play" size={16} color={colors.textPrimary} />
@@ -80,6 +94,10 @@ const styles = StyleSheet.create({
     fontSize: 12,
   },
   heartButton: {
+    marginRight: 10,
+    padding: 4,
+  },
+  downloadButton: {
     marginRight: 10,
     padding: 4,
   },
